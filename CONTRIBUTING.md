@@ -33,13 +33,19 @@ How to lay out an example and what its README needs is on the site:
   and every figure it checks is stated in the README.
 - In `expect.toml`, each `[[measure]]` names an analysis from the `.wbk`, an ngspice
   `meas` expression, the expected value and a tolerance: `rtol`, relative, or `atol`,
-  absolute, for a value that should be near zero. For an `op`, `noise` or `pz`
-  analysis, `meas` is an expression such as `v(out)`, `onoise_total` or
-  `real(pole(1))`.
+  absolute, for a value that should be near zero. For an `op`, `noise`, `pz` or `tf`
+  analysis, `meas` is an expression such as `v(out)`, `onoise_total`,
+  `real(pole(1))` or `transfer_function`. It must be real: a complex value, such as
+  a pole, fails the check, so take `real()` or `imag()` of it.
   See `simulations/rc-lowpass/expect.toml`.
 - A measure may also set `alter`, such as `alter = "@R1=2000"`, to run with a part's
   value changed. The check sends `alter @R1=2000` before that measure's run, the command
   KiCad's tuner sends for each step of a Multi Run, and fails if ngspice refuses it.
+- A workbook tab holds one analysis command. Besides it, only the settings lines KiCad
+  writes itself (`.kicad adjustpaths`, `.kicad esavenone`, `.save all`, `.probe alli`,
+  `.probe allp`) may appear: KiCad 10 joins any other entry onto the analysis line
+  with no separator, so the harness refuses the tab. Put other directives, such as
+  `.options`, in a text directive on the schematic.
 - Every trace in a workbook tab must translate to an ngspice expression in
   `scripts/simulate.py`, or `just test` fails, naming the example, the tab and the
   traces. This holds when only some of a tab's traces fail to translate: the published
