@@ -17,6 +17,13 @@ plugins:
   - jekyll-seo-tag
   - jekyll-remote-theme
 
+# Just the Docs squeezes each page onto one line unless told not to. That puts
+# the feast light/dark script's `//` comments on the same line as its code, which
+# ends the script early; feastorg.github.io does not compress either.
+compress_html:
+  ignore:
+    envs: all
+
 markdown: kramdown
 kramdown:
   input: GFM
