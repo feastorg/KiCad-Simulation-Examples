@@ -7,6 +7,8 @@ on:
       - "simulations/**"
       - "docs/**"
       - "scripts/**"
+      - "pyproject.toml"
+      - "uv.lock"
       - ".github/workflows/**"
   # Pull requests build the site, so a broken render or page shows up before merge;
   # only main deploys it.
@@ -15,6 +17,8 @@ on:
       - "simulations/**"
       - "docs/**"
       - "scripts/**"
+      - "pyproject.toml"
+      - "uv.lock"
       - ".github/workflows/**"
   workflow_dispatch:
 
@@ -41,6 +45,8 @@ jobs:
           apt-get install -y --no-install-recommends ngspice librsvg2-bin
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
 
       - name: Render schematics
         run: uv run --locked bash scripts/build_docs.sh
@@ -67,6 +73,8 @@ jobs:
           rsync -a --delete _generated_docs/ docs/
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
 
       - name: Inject FEAST theme assets
         run: uv run --locked python scripts/inject_feast_assets.py

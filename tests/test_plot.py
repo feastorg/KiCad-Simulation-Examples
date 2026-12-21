@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests of plotting in scripts/simulate.py, with kicad-cli, ngspice and matplotlib stubbed."""
+"""Tests of plotting in scripts/simulate.py, with kicad-cli and ngspice stubbed."""
 
 import json
 import re
