@@ -18,7 +18,7 @@ expect = 10e-3
 rtol = 0.02
 
 # Twice as many recharges halve the ripple: about I / (2 f C) = 0.42 V, a little lower
-# in simulation for the same reason as Rectifier 1D.
+# in simulation for the same reason as the half-wave rectifier.
 [[measure]]
 name = "ripple"
 analysis = "tran"

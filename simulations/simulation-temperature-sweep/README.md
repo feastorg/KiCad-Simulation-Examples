@@ -1,10 +1,10 @@
-# Simulation Temperature Sweep
+# Temperature Sweep
 
 A DC sweep can step the circuit's temperature instead of a source: a diode carrying 1 mA drops 0.6587 V at 25 °C and 0.5509 V at 85 °C, −1.80 mV/K.
 
 ## Circuit
 
-I1 drives a constant 1 mA into D1, from node a to ground. D1 uses KiCad's default diode model, as in Simulation Diode Characteristics: saturation current Is = 10⁻¹⁴ A, emission coefficient n = 1, and the SPICE defaults that set how Is changes with temperature, band gap EG = 1.11 eV and exponent XTI = 3. The workbook runs `.dc TEMP -40 85 5`: the temperature from −40 °C to 85 °C in 5 °C steps.
+I1 drives a constant 1 mA into D1, from node a to ground. D1 uses KiCad's default diode model, as in the [diode curve](../simulation-diode-characteristics/): saturation current Is = 10⁻¹⁴ A, emission coefficient n = 1, and the SPICE defaults that set how Is changes with temperature, band gap EG = 1.11 eV and exponent XTI = 3. The workbook runs `.dc TEMP -40 85 5`: the temperature from −40 °C to 85 °C in 5 °C steps.
 
 ## What To Look For
 
@@ -17,7 +17,7 @@ The simulation gives Vf = 0.6587 V at 25 °C and 0.5509 V at 85 °C.
 
 ## How To Run
 
-Open `Simulation-Temperature-sweep.kicad_sch` in KiCad, click **Simulate**, and run the DC tab. It plots V(/a) against temperature. In the tab's settings, Sweep type is TEMP.
+Open `Simulation-Temperature-sweep.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the DC tab. It plots V(/a) against temperature. In the tab's settings, Sweep type is TEMP.
 
 ## Try This
 

@@ -35,6 +35,18 @@ def check_folder(sim_dir: Path) -> list[str]:
     return errors
 
 
+def check_links(sim_dir: Path) -> list[str]:
+    """A README links another example as ../<folder>/, which works on GitHub and on the site."""
+    readme = sim_dir / "README.md"
+    links = re.findall(r"\]\(([^)]+)\)", readme.read_text(encoding="utf-8")) if readme.is_file() else []
+    return [
+        f"{sim_dir.name}: README.md links {link}, which is not an example"
+        for link in links
+        if not link.startswith("https://")
+        and not (re.fullmatch(r"\.\./[a-z0-9-]+/", link) and (sim_dir / link / "README.md").is_file())
+    ]
+
+
 def check_traces(sim_dir: Path) -> list[str]:
     """KiCad drops a workbook trace whose signal it does not list, and saving then deletes it.
 
@@ -102,7 +114,7 @@ def main() -> int:
     if not sim_dirs:
         print("error: no simulation folders found", file=sys.stderr)
         return 1
-    errors = [e for d in sim_dirs for e in check_folder(d) + check_traces(d)]
+    errors = [e for d in sim_dirs for e in check_folder(d) + check_links(d) + check_traces(d)]
     errors += [f"{p}: must not be tracked" for p in tracked if p.endswith(UNTRACKED_SUFFIXES)]
     errors += check_chapters({d.name for d in sim_dirs})
     for e in errors:

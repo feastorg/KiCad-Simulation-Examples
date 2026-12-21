@@ -1,4 +1,4 @@
-# OPamp Comparator
+# Comparator
 
 An op-amp used without feedback as a comparator: its output snaps between the supply rails as a light-dependent divider crosses a 0 V threshold.
 
@@ -15,7 +15,7 @@ The simulation gives the crossing at R1 = 4.70 kΩ, and an output of −14.99 V 
 
 ## How To Run
 
-Open `OPamp-comparator.kicad_sch` in KiCad, click **Simulate**, and run the DC tab. It plots V(/Vmin), V(/Vplus) and V(Out) against R1.
+Open `OPamp-comparator.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the DC tab. It plots V(/Vmin), V(/Vplus) and V(Out) against R1.
 
 ## Try This
 

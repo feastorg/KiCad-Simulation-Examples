@@ -1,4 +1,4 @@
-# OPamp Headphone
+# Headphone Amplifier
 
 A non-inverting stage with a gain of 5.7, AC-coupled at the input, with its feedback taken after a 47 Ω output resistor.
 
@@ -16,7 +16,7 @@ The simulation gives a gain of 5.70 at 1 kHz and a low corner at 1.59 Hz.
 
 ## How To Run
 
-Open `OPamp-headphone.kicad_sch` in KiCad, click **Simulate**, and run the AC and transient tabs. The AC tab plots the gain of V(In) and V(Out); the transient tab plots V(/Vi) and V(Out).
+Open `OPamp-headphone.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the AC and transient tabs. The AC tab plots the gain of V(In) and V(Out); the transient tab plots V(/Vi) and V(Out).
 
 ## Try This
 

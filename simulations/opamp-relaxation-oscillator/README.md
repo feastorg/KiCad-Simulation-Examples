@@ -1,14 +1,15 @@
-# OPamp Relaxation Oscillator
+# Relaxation Oscillator
 
 A Schmitt trigger that charges its own input through an RC: the output is a square wave with a period of 2 · R · C · ln 3, 968 Hz for 10 kΩ and 47 nF, and the simulation gives 956.3 Hz.
 
 ## Circuit
 
-U1 runs from ±15 V. R1 = 10 kΩ runs from Out back to Ref, U1's non-inverting input, and R2 = 10 kΩ takes Ref to ground, as in OPamp Schmitt Trigger. R3 = 10 kΩ runs from Out to Cap, U1's inverting input, and C1 = 47 nF takes Cap to ground. U1 uses `kicad_builtin_opamp.lib`: open-loop gain 20,000, pole at 20 Hz, 10 mV input offset, output clamped at the rails. The workbook runs a 10 ms transient, `.tran 0.1u 10m 0 0.1u`, with the maximum step pinned at 0.1 µs.
+U1 runs from ±15 V. R1 = 10 kΩ runs from Out back to Ref, U1's non-inverting input, and R2 = 10 kΩ takes Ref to ground, as in the [Schmitt trigger](../opamp-schmitt-trigger/). R3 = 10 kΩ runs from Out to Cap, U1's inverting input, and C1 = 47 nF takes Cap to ground. U1 uses `kicad_builtin_opamp.lib`: open-loop gain 20,000, pole at 20 Hz, 10 mV input offset, output clamped at the rails. The workbook runs a 10 ms transient, `.tran 0.1u 10m 0 0.1u`, with the maximum step pinned at 0.1 µs.
 
 The text directive on the schematic has two lines:
+
 - `.ic V(/Cap)=1` starts the oscillation. ngspice solves the operating point with Cap held at 1 V, where Out = 2.02 V and Ref = 1.01 V, then releases it at t = 0, and Out crosses 0 V 5.1 µs later. Without it, the circuit sits at its balance point (Try This).
-- `.options method=gear`, as in OPamp Schmitt Trigger. With the maximum step left free, the default trapezoidal method at a 2 µs step gives a period of 1.094 ms, Gear 1.042 ms. It is the pinned maximum step below that makes the result independent of the step: with it, Gear and trapezoidal agree to 0.005 %.
+- `.options method=gear`, as in the Schmitt trigger. With the maximum step left free, the default trapezoidal method at a 2 µs step gives a period of 1.094 ms, Gear 1.042 ms. It is the pinned maximum step below that makes the result independent of the step: with it, Gear and trapezoidal agree to 0.005 %.
 
 The maximum step is pinned because the output switches in a few microseconds. With a 1 µs maximum step the period comes out 0.4 % short, at 1.0412 ms. From 2 µs up, now and then a cycle overshoots, and with a 10 µs step Cap peaks at 8.48 V, 1 V past the threshold.
 
@@ -25,7 +26,7 @@ The simulation gives a period of 1.0457 ms (956.3 Hz), and Cap swings 15.11 V pe
 
 ## How To Run
 
-Open `OPamp-Relaxation-Oscillator.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(/Cap), V(/Ref) and V(Out): Out is a square wave between the rails, Ref a square wave of half its height, and Cap a train of exponential segments running between Ref's two levels.
+Open `OPamp-Relaxation-Oscillator.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(/Cap), V(/Ref) and V(Out): Out is a square wave between the rails, Ref a square wave of half its height, and Cap a train of exponential segments running between Ref's two levels.
 
 ## Try This
 

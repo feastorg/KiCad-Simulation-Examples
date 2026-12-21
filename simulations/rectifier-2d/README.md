@@ -1,6 +1,6 @@
-# Rectifier 2D
+# Full-Wave Rectifier
 
-A full-wave rectifier with two diodes and a centre-tapped source: twice the recharges of Rectifier 1D, so half the ripple.
+A full-wave rectifier with two diodes and a centre-tapped source: twice the recharges of the half-wave rectifier, so half the ripple.
 
 ## Circuit
 
@@ -16,8 +16,8 @@ The simulation gives a 14.2 V peak, 0.38 V of ripple, and D1 and D2 conducting 1
 
 ## How To Run
 
-Open `Rectifier-2D.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(In1), V(In2) and V(Out).
+Open `Rectifier-2D.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(In1), V(In2) and V(Out).
 
 ## Try This
 
-- Compare Rectifier 4D, which reaches full-wave with a single source and four diodes, at the cost of a second diode drop.
+- Compare the [bridge rectifier](../rectifier-4d/), which reaches full-wave with a single source and four diodes, at the cost of a second diode drop.

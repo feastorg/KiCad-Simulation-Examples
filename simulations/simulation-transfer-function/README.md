@@ -1,4 +1,4 @@
-# Simulation Transfer Function
+# Transfer Function
 
 A transfer-function analysis (`.tf`) finds a circuit's DC gain, input impedance and output impedance in one run: for an inverting amplifier of gain −4.7, it gives −4.69866, 10,002.35 Ω and 2.85 mΩ.
 
@@ -18,7 +18,7 @@ The simulation gives a gain of −4.69866, an input impedance of 10,002.35 Ω an
 
 ## How To Run
 
-Open `Simulation-Transfer-Function.kicad_sch` in KiCad, click **Simulate**, and run the TF tab. KiCad's analysis dialog has no transfer-function type, so the tab is a Custom one holding `.tf v(Out) V1`. It draws no plot and points to the console, but KiCad 10.0.8 does not print the three results there. To see them, run the same analysis in ngspice. Export the netlist and open it:
+Open `Simulation-Transfer-Function.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transfer function tab. KiCad's analysis dialog has no transfer-function type, so the tab is a Custom one holding `.tf v(Out) V1`. It draws no plot and points to the console, but KiCad 10.0.8 does not print the three results there. To see them, run the same analysis in ngspice. Export the netlist and open it:
 
 ```sh
 kicad-cli sch export netlist --format spice -o transfer-function.cir Simulation-Transfer-Function.kicad_sch

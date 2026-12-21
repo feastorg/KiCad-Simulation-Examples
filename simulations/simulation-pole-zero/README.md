@@ -1,10 +1,10 @@
-# Simulation Pole-Zero
+# Pole-Zero Analysis
 
 A pole-zero analysis finds the poles of a circuit's transfer function: the Sallen-Key low-pass has a complex pair at −4528 ± j4977 rad/s.
 
 ## Circuit
 
-The circuit of OPamp Sallen-Key Lowpass: V3 drives In, R1 = R2 = 10 kΩ run from In through N1 to N2, C2 = 10 nF takes N2 to ground, C1 = 22 nF takes N1 to Out, and U1 is a follower from N2 to Out. U1 uses `kicad_builtin_opamp.lib`: open-loop gain 20,000 and a pole at 20 Hz. The workbook runs `.pz In GND Out GND vol pol`: the poles of the voltage transfer function from In to Out, both measured against GND. In the dialog, the transfer function is (output voltage) / (input voltage), and Find is set to Poles.
+This is the [Sallen-Key low-pass filter](../opamp-sallen-key-lowpass/): V3 drives In, R1 = R2 = 10 kΩ run from In through N1 to N2, C2 = 10 nF takes N2 to ground, C1 = 22 nF takes N1 to Out, and U1 is a follower from N2 to Out. U1 uses `kicad_builtin_opamp.lib`: open-loop gain 20,000 and a pole at 20 Hz. The workbook runs `.pz In GND Out GND vol pol`: the poles of the voltage transfer function from In to Out, both measured against GND. In the dialog, the transfer function is (output voltage) / (input voltage), and Find is set to Poles.
 
 ## What To Look For
 
@@ -18,7 +18,7 @@ The simulation gives the filter's poles at −4528 ± j4977 rad/s.
 
 ## How To Run
 
-Open `Simulation-Pole-Zero.kicad_sch` in KiCad, click **Simulate**, and run the PZ tab. There is no plot, and KiCad 10.0.8 shows no poles either: its console prints "Simulation results:" with nothing under it. KiCad 10.0.4 does list them there. To see them in any version, run the same analysis in ngspice. Export the netlist and open it:
+Open `Simulation-Pole-Zero.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the pole-zero tab. There is no plot, and KiCad 10.0.8 shows no poles either: its console prints "Simulation results:" with nothing under it. KiCad 10.0.4 does list them there. To see them in any version, run the same analysis in ngspice. Export the netlist and open it:
 
 ```sh
 kicad-cli sch export netlist --format spice -o pole-zero.cir Simulation-Pole-Zero.kicad_sch

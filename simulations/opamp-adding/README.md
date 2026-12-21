@@ -1,4 +1,4 @@
-# OPamp Adding
+# Summing Amplifier
 
 An inverting summer: the output is −10 times the sum of two inputs, and the model's input offset shows up as a small DC shift.
 
@@ -16,7 +16,7 @@ The simulation gives 14.96 V peak to peak, centred on −0.21 V.
 
 ## How To Run
 
-Open `OPamp-adding.kicad_sch` in KiCad, click **Simulate**, and run the transient and AC tabs. They plot V(In1), V(In2) and V(Out).
+Open `OPamp-adding.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient and AC tabs. They plot V(In1), V(In2) and V(Out).
 
 ## Try This
 

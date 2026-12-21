@@ -15,6 +15,21 @@ check_layout = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check_layout)
 
 
+class CheckLinks(unittest.TestCase):
+    def errors(self, link):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("one", "two"):
+                (Path(tmp) / name).mkdir()
+                (Path(tmp) / name / "README.md").write_text(f"# {name}\n\nSee [two]({link}).\n", encoding="utf-8")
+            return check_layout.check_links(Path(tmp) / "one")
+
+    def test_only_existing_examples_can_be_linked(self):
+        self.assertEqual(self.errors("../two/"), [])
+        self.assertEqual(self.errors("https://ngspice.sourceforge.io/"), [])
+        for link in ("../three/", "../two", "two.md"):
+            self.assertEqual(self.errors(link), [f"one: README.md links {link}, which is not an example"])
+
+
 class CheckTraces(unittest.TestCase):
     def errors(self, signal, analysis="TRAN", settings=(), directive="", user=()):
         """Check an example with one trace; directive is the text item on its sheet."""

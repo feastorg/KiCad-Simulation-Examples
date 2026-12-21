@@ -1,4 +1,4 @@
-# Simulation Transient Sine
+# Transient with a Sine
 
 The `.tran` analysis with a sine source: a 50 Hz sine through an RC low-pass whose corner is 15.9 Hz, attenuated and delayed.
 
@@ -16,9 +16,9 @@ The simulation gives 0.304 V and a lag of 4.02 ms.
 
 ## How To Run
 
-Open `Simulation-Transient-sine.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(In) and V(Out).
+Open `Simulation-Transient-sine.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(In) and V(Out).
 
 ## Try This
 
-- The first cycle is lopsided because C1 starts empty. A transient shows the start-up, and an AC sweep shows only the steady state: compare with Simulation AC Sweep.
+- The first cycle is lopsided because C1 starts empty. A transient shows the start-up, and an AC sweep shows only the steady state: compare the [AC sweep](../simulation-ac-sweep/).
 - Set the frequency to 15.9 Hz and V(Out) settles at 0.707 V with a 45° lag.

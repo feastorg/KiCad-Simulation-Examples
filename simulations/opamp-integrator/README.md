@@ -1,4 +1,4 @@
-# OPamp Integrator
+# Integrator
 
 An inverting integrator turns a 1 V, 1 kHz sine into a 3.18 V peak-to-peak output, and a 1 MΩ resistor across the capacitor holds the op-amp's offset to −1.01 V.
 
@@ -18,7 +18,7 @@ The simulation gives 3.170 V peak to peak, centred on −1.005 V.
 
 ## How To Run
 
-Open `OPamp-integrator.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(In) and V(Out).
+Open `OPamp-integrator.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(In) and V(Out).
 
 ## Try This
 

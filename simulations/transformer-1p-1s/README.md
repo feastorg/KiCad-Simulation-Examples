@@ -1,4 +1,4 @@
-# Transformer 1P 1S
+# Transformer with One Secondary
 
 Two coupled inductors as an ideal transformer, stepping 325 V peak (230 V RMS) down to 32.5 V with a 10:1 ratio.
 
@@ -16,7 +16,7 @@ The simulation gives 32.5 V and 325 mA on the secondary. The primary current swi
 
 ## How To Run
 
-Open `Transformer-1P-1S.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(/Vp) and V(/Vs).
+Open `Transformer-1P-1S.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(/Vp) and V(/Vs).
 
 ## Try This
 

@@ -1,4 +1,4 @@
-# Transformer 1P 2S
+# Transformer with Two Secondaries
 
 A transformer with one primary and two secondaries, each giving 32.5 V, one of them inverted.
 
@@ -15,7 +15,7 @@ The simulation gives 32.5 V on each secondary, with Us2 crossing 20 V 10.0 ms af
 
 ## How To Run
 
-Open `Transformer-1P-2S.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(/Vp), V(Us1) and V(Us2).
+Open `Transformer-1P-2S.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(/Vp), V(Us1) and V(Us2).
 
 ## Try This
 

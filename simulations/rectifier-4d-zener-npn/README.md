@@ -1,10 +1,10 @@
-# Rectifier 4D Zener NPN
+# Zener and NPN Regulator
 
 The simplest regulator: a zener sets an NPN emitter follower's base, giving about 4.7 V at 0.58 A.
 
 ## Circuit
 
-The front end is Rectifier 4D: V1, a 15 V peak, 50 Hz sine across a four-diode bridge, into C1 = 4700 µF and C2 = 1 µF at /Vin. Rz1 = 470 Ω feeds D5, a 5.6 V BZX84C5V6 zener (vendor model `BZX84C5V6.LIB`), whose voltage /Uz sets the base of Q1, the default NPN. Q1's collector is on /Vin and its emitter at Out, with C3 = 1 µF and Rload1 = 8 Ω. The transient analysis runs for 100 ms.
+The front end is the [bridge rectifier](../rectifier-4d/): V1, a 15 V peak, 50 Hz sine across a four-diode bridge, into C1 = 4700 µF and C2 = 1 µF at /Vin. Rz1 = 470 Ω feeds D5, a 5.6 V BZX84C5V6 zener (vendor model `BZX84C5V6.LIB`), whose voltage /Uz sets the base of Q1, the default NPN. Q1's collector is on /Vin and its emitter at Out, with C3 = 1 µF and Rload1 = 8 Ω. The transient analysis runs for 100 ms.
 
 ## What To Look For
 
@@ -16,9 +16,9 @@ The simulation gives 4.66 V at Out while /Vin ripples between 12.3 V and 13.3 V,
 
 ## How To Run
 
-Open `Rectifier-4D-Zener-NPN.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(/Vin), the source voltage V(In1) − V(In2), and V(Out).
+Open `Rectifier-4D-Zener-NPN.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(/Vin), the source voltage V(In1) − V(In2), and V(Out).
 
 ## Try This
 
 - Halve Rload1 to 4 Ω: doubling the current raises Vbe by VT · ln 2 ≈ 18 mV, so the output drops by about that much, plus whatever the zener itself moves.
-- Compare Rectifier 4D OPamp NPN, which adds an op-amp to take Vbe out of the result.
+- Compare the [op-amp and NPN regulator](../rectifier-4d-opamp-npn/), which adds an op-amp to take Vbe out of the result.

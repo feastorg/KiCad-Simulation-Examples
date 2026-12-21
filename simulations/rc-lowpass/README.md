@@ -1,4 +1,4 @@
-# RC Lowpass
+# RC Low-Pass Filter
 
 A first-order RC low-pass filter with its −3 dB corner at 15.9 kHz.
 
@@ -16,9 +16,9 @@ The simulation puts the −3 dB point at 15.9 kHz.
 
 ## How To Run
 
-Open `RC-Lowpass.kicad_sch` in KiCad, click **Simulate**, and run the AC and transient tabs. The AC tab plots the gain of V(In) and V(Out); the transient tab plots both voltages.
+Open `RC-Lowpass.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the AC and transient tabs. The AC tab plots the gain of V(In) and V(Out); the transient tab plots both voltages.
 
 ## Try This
 
 - Increase R1 or C1 tenfold and fc drops to 1.59 kHz.
-- Compare RC Highpass, which swaps the two parts.
+- Compare the [RC high-pass filter](../rc-highpass/), which swaps the two parts.

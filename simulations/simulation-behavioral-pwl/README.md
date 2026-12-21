@@ -1,10 +1,19 @@
-# Simulation Behavioral and PWL Sources
+# Behavioral and PWL Sources
 
 Two behavioral sources driven by a piecewise-linear ramp: a squarer gives 0.25 V when the ramp is at 0.5 V, and a limiter steps from 0 to 1 V at 0.5 ms.
 
 ## Circuit
 
-V1 is a PWL source, `PWL(0 0 1m 1 2m 1 3m 0)`: In ramps from 0 V to 1 V over the first millisecond, holds at 1 V until 2 ms, and ramps back to 0 V at 3 ms. B1 and B2 are behavioral (B) sources whose output is an expression of v(in); they read In by name, so no wire joins them to V1. B1 is the squarer, `V=v(in)*v(in)`, on Sq. B2 is the limiter, `V = v(in) > 0.5 ? 1 : 0`, on Lim. Each expression sits in the source's Sim.Params field, and KiCad's netlist carries it unchanged, as `B2 Lim GND V = v(in) > 0.5 ? 1 : 0`. The name inside `v()` is the netlist's node name: the global label In exports as `In`, but a local label would export as `/In`, leave `v(in)` pointing at a node nothing drives, and stop ngspice with a singular matrix. ERC warns `isolated_pin_label` on In because the B-sources read it by name rather than through a wire, and on Sq and Lim because nothing reads them. Its `power_pin_not_driven` error on #PWR01 is the same one Simulation Transient Sine shows, and none of the three warnings or the error stops the simulation. The workbook runs `.tran 1u 3m`: 3 ms with a 1 µs step.
+V1 is a PWL source, `PWL(0 0 1m 1 2m 1 3m 0)`: In ramps from 0 V to 1 V over the first millisecond, holds at 1 V until 2 ms, and ramps back to 0 V at 3 ms. B1 and B2 are behavioral (B) sources, whose output is an expression of v(in):
+
+- B1 is the squarer, `V=v(in)*v(in)`, on Sq.
+- B2 is the limiter, `V = v(in) > 0.5 ? 1 : 0`, on Lim.
+
+The workbook runs `.tran 1u 3m`: 3 ms with a 1 µs step.
+
+Each expression sits in its source's `Sim.Params` field, and KiCad's netlist carries it unchanged, as `B2 Lim GND V = v(in) > 0.5 ? 1 : 0`. The sources read In by name, so no wire joins them to V1. The name inside `v()` must be the netlist's node name. The global label In exports as `In`, but a local label would export as `/In`, leave `v(in)` pointing at a node nothing drives, and stop ngspice with a singular matrix.
+
+Expect some ERC messages, none of which stops the simulation. ERC warns `isolated_pin_label` on In because the B-sources read it by name rather than through a wire, and on Sq and Lim because nothing reads them. Its `power_pin_not_driven` error on #PWR01 is the same one the [sine transient](../simulation-transient-sine/) shows.
 
 ## What To Look For
 
@@ -15,7 +24,7 @@ The simulation gives Sq = 0.2500 V at 0.5 ms and 0.0625 V at 0.25 ms, a peak of 
 
 ## How To Run
 
-Open `Simulation-Behavioral-pwl.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(In), V(Sq) and V(Lim).
+Open `Simulation-Behavioral-pwl.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(In), V(Sq) and V(Lim).
 
 ## Try This
 

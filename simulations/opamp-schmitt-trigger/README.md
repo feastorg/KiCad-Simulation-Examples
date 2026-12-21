@@ -1,4 +1,4 @@
-# OPamp Schmitt Trigger
+# Schmitt Trigger
 
 A comparator with positive feedback: the output switches low when the input rises past +7.5 V, and back high only when it falls past −7.5 V.
 
@@ -9,6 +9,7 @@ U1 runs from ±15 V. V3 drives In, U1's inverting input, with a ±10 V triangle 
 V3's flat tops are there for ngspice: with `tw=0` it treats the hold time as unset and stays at +10 V until the end of the period, so the falling ramp never happens.
 
 The text directive `.options method=gear noopiter` on the schematic is there for ngspice too, because of the model's sharp output clamp:
+
 - Gear integration keeps the result independent of the time step. With ngspice's default trapezoidal method, a 5 µs step makes Out fall at In = −6.66 V, far from either threshold.
 - `noopiter` sends the operating point straight to gmin stepping. Without it, ngspice reports Out = −15 V at the start, a point that does not balance the currents inside the model. With In = −10 V, the only DC solution is Out = +15 V, and with these resistors gmin stepping finds it. It isn't a general cure: with R1 = 20 kΩ (Try This) the operating point still starts on −15 V and the transient corrects it within a microsecond, which is why the lower-threshold check skips the first millisecond.
 
@@ -23,7 +24,7 @@ The simulation gives the upper threshold at +7.504 V and the lower at −7.525 V
 
 ## How To Run
 
-Open `OPamp-Schmitt-Trigger.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(In), V(/Ref) and V(Out): Out falls at 3.94 ms, as In passes +7.5 V on the way up, and rises at 8.94 ms, as In passes −7.5 V on the way down.
+Open `OPamp-Schmitt-Trigger.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(In), V(/Ref) and V(Out): Out falls at 3.94 ms, as In passes +7.5 V on the way up, and rises at 8.94 ms, as In passes −7.5 V on the way down.
 
 ## Try This
 

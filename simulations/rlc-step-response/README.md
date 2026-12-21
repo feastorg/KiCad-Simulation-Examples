@@ -16,7 +16,7 @@ The simulation gives a peak of 1.605 V on Out_U and a ringing period of 201.2 µ
 
 ## How To Run
 
-Open `RLC-Step-Response.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(In), V(Out_U) and V(Out_C).
+Open `RLC-Step-Response.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(In), V(Out_U) and V(Out_C).
 
 ## Try This
 

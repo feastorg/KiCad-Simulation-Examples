@@ -1,4 +1,4 @@
-# OPamp Voltage Follower
+# Voltage Follower
 
 An op-amp with its output tied to its inverting input: a buffer with a gain of exactly 1.
 
@@ -16,9 +16,9 @@ The simulation gives a gain of 1.000 at 1 kHz.
 
 ## How To Run
 
-Open `OPamp-voltage-follower.kicad_sch` in KiCad, click **Simulate**, and run the AC and transient tabs. They plot V(In) and V(Out).
+Open `OPamp-voltage-follower.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the AC and transient tabs. They plot V(In) and V(Out).
 
 ## Try This
 
 - Extend the AC sweep to 10 MHz to find the −3 dB point near 400 kHz.
-- Compare OPamp Noninverting: add a feedback divider and the gain rises above 1.
+- Compare the [non-inverting amplifier](../opamp-noninverting/): add a feedback divider and the gain rises above 1.

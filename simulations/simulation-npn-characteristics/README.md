@@ -1,4 +1,4 @@
-# Simulation NPN Characteristics
+# NPN Output Curves
 
 A nested DC sweep draws a transistor's family of output curves: collector current against voltage, one curve per base current.
 
@@ -16,7 +16,7 @@ The simulation's top curve levels off at 10.0 mA.
 
 ## How To Run
 
-Open `Simulation-NPN-characteristics.kicad_sch` in KiCad, click **Simulate**, and run the DC tab. It plots I(Q1:c) against V1, one trace per base current.
+Open `Simulation-NPN-characteristics.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the DC tab. It plots I(Q1:c) against V1, one trace per base current.
 
 ## Try This
 

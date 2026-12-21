@@ -16,8 +16,8 @@ The simulation gives 36.8 V and −100 mA.
 
 ## How To Run
 
-Open `RC-Discharge.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(In), V(Out) and I(C1).
+Open `RC-Discharge.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(In), V(Out) and I(C1).
 
 ## Try This
 
-- This is RC Charge run backwards, at 100 V instead of 1 V. Compare the two curves: each covers 63 % of the remaining distance in every τ.
+- This is [RC Charge](../rc-charge/) run backwards, at 100 V instead of 1 V. Compare the two curves: each covers 63 % of the remaining distance in every τ.

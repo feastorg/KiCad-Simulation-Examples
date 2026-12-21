@@ -1,4 +1,4 @@
-# OPamp Differentiator
+# Differentiator
 
 An inverting differentiator: the gain rises 20 dB per decade, −4.04 dB at 1 kHz, until the op-amp's gain-bandwidth stops it in a 19.7 dB peak at 24 kHz.
 
@@ -18,7 +18,7 @@ The simulation gives −4.040 dB at 1 kHz, a peak of 19.66 dB at 24.04 kHz and 1
 
 ## How To Run
 
-Open `OPamp-differentiator.kicad_sch` in KiCad, click **Simulate**, and run the AC tab. It plots the gain of V(In) and V(Out).
+Open `OPamp-differentiator.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the AC tab. It plots the gain of V(In) and V(Out).
 
 ## Try This
 

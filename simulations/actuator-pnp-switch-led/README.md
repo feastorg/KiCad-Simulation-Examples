@@ -1,4 +1,4 @@
-# Actuator PNP Switch LED
+# PNP LED Switch
 
 A high-side PNP switch: the LED lights while the 3.3 V logic signal is low, the opposite of the NPN version.
 
@@ -16,7 +16,7 @@ The simulation gives 9.86 mA through the LED while the input is low, and −2.46
 
 ## How To Run
 
-Open `Actuator-PNP-switch-LED.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots I(D1) and I(Q1:b).
+Open `Actuator-PNP-switch-LED.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots I(D1) and I(Q1:b).
 
 ## Try This
 

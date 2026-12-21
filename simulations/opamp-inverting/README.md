@@ -1,4 +1,4 @@
-# OPamp Inverting
+# Inverting Amplifier
 
 An inverting amplifier with a gain of −10, set by two resistors.
 
@@ -15,7 +15,7 @@ The simulation gives 9.991 at 1 kHz and 9.64 at 10 kHz.
 
 ## How To Run
 
-Open `OPamp-inverting.kicad_sch` in KiCad, click **Simulate**, and run the AC and transient tabs. They plot V(In) and V(Out).
+Open `OPamp-inverting.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the AC and transient tabs. They plot V(In) and V(Out).
 
 ## Try This
 

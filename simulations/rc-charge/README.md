@@ -16,7 +16,7 @@ The simulation gives 0.632 V, 0.993 V and 1.00 mA.
 
 ## How To Run
 
-Open `RC-Charge.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(In), V(Out) and I(C1).
+Open `RC-Charge.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(In), V(Out) and I(C1).
 
 ## Try This
 

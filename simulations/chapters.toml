@@ -1,10 +1,12 @@
 # The site's chapters, in reading order. Each example folder under simulations/ belongs
-# to exactly one chapter; `just check` fails if one is missing or listed twice.
+# to exactly one chapter; `just check` fails if one is missing or listed twice. `cover` is
+# the plot that stands for the chapter on the home page.
 
 [[chapter]]
 slug = "simulator-basics"
 title = "Simulator Basics"
-summary = "The analyses KiCad's simulator runs (operating point, DC sweep, AC sweep and transient), and its behavioral and PWL sources."
+summary = "The four main analyses, on circuits small enough to check in your head, plus behavioral and piecewise-linear sources."
+cover = "simulation-behavioral-pwl/tran.svg"
 examples = [
     "simulation-dc-operating-point",
     "simulation-dc-sweep",
@@ -18,7 +20,8 @@ examples = [
 [[chapter]]
 slug = "passive-rc-rl"
 title = "Passive RC and RL"
-summary = "Time constants, corner frequencies and phase in resistor-capacitor and resistor-inductor circuits."
+summary = "Time constants, corner frequencies and phase in one-capacitor and one-inductor circuits."
+cover = "rc-charge/tran.svg"
 examples = [
     "rc-charge",
     "rc-discharge",
@@ -32,7 +35,8 @@ examples = [
 [[chapter]]
 slug = "resonance-magnetics"
 title = "Resonance and Magnetics"
-summary = "LC resonance and Q, an RLC circuit's step response, and coupled inductors as transformers."
+summary = "LC resonance and Q, how damping shapes a step response, and coupled inductors as transformers."
+cover = "rlc-step-response/tran.svg"
 examples = [
     "lc-series-resonance",
     "lc-parallel-resonance",
@@ -44,7 +48,8 @@ examples = [
 [[chapter]]
 slug = "diodes-rectifiers"
 title = "Diodes and Rectifiers"
-summary = "A diode's curve, then half-wave, full-wave, bridge and three-phase rectifiers."
+summary = "The diode's curve, then rectifiers from a single diode to a three-phase bridge."
+cover = "rectifier-6d/tran.svg"
 examples = [
     "simulation-diode-characteristics",
     "rectifier-1d",
@@ -56,7 +61,8 @@ examples = [
 [[chapter]]
 slug = "transistors"
 title = "Transistors"
-summary = "BJT curves, transistors as switches, single-transistor amplifiers, a current mirror and a differential pair."
+summary = "BJT output curves, transistors as switches and amplifiers, a current mirror and a differential pair."
+cover = "simulation-npn-characteristics/dc-current.svg"
 examples = [
     "simulation-npn-characteristics",
     "actuator-npn-switch-led",
@@ -71,7 +77,8 @@ examples = [
 [[chapter]]
 slug = "op-amps"
 title = "Op-Amps"
-summary = "The classic op-amp circuits, an integrator, a differentiator and an active filter, a comparator, Schmitt trigger and oscillator, and the open-loop gain and bandwidth behind them."
+summary = "Amplifiers, an integrator, a differentiator, an active filter, switching circuits, and the open-loop response that limits them all."
+cover = "opamp-schmitt-trigger/tran.svg"
 examples = [
     "opamp-voltage-follower",
     "opamp-inverting",
@@ -90,7 +97,8 @@ examples = [
 [[chapter]]
 slug = "power-supplies"
 title = "Power Supplies"
-summary = "Linear regulators fed from a bridge rectifier, protection against reversed or excess supply voltage, and an open-loop buck converter."
+summary = "Five linear regulators on the same bridge rectifier, protection against a reversed or excessive supply, and a buck converter."
+cover = "buck-converter-open-loop/tran.svg"
 examples = [
     "rectifier-4d-zener-npn",
     "rectifier-4d-regulator",
@@ -104,7 +112,8 @@ examples = [
 [[chapter]]
 slug = "analysis-techniques"
 title = "Analysis Techniques"
-summary = "Analyses beyond the basics: a DC sweep of the circuit's temperature, the thermal noise of an RC filter, the poles of an active filter, an amplifier's DC gain and impedances, measurements on a result, importing a vendor's SPICE model, and rerunning a circuit for each value of a part with a tuner's Multi Run."
+summary = "Temperature, noise, pole-zero and transfer-function analyses, measurements, vendor models, and rerunning a circuit across a part's values."
+cover = "simulation-noise-rc/noise.svg"
 examples = [
     "simulation-temperature-sweep",
     "simulation-noise-rc",
