@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -25,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SIM_ROOT = ROOT / "simulations"
+PAPER, GRID = "#f5f4ef", "#d8d6cd"  # a plot's background, KiCad's sheet color, and its grid lines
 # The command entries KiCad 10 writes as a tab's settings. Its workbook loader joins every
 # other entry onto the analysis line with no separator (simulator_frame_ui.cpp).
 KICAD_ENTRIES = {".kicad adjustpaths", ".kicad esavenone", ".save all", ".probe alli", ".probe allp"}
@@ -180,6 +182,72 @@ def trace_expression(signal: str) -> str | None:
     return f"db({expr})" if gain else expr
 
 
+def x_axis(command: str) -> tuple[str, str]:
+    """The name and unit of the axis an analysis command sweeps."""
+    words = command.split()
+    if words[0].lower() == ".tran":
+        return "Time", "s"
+    if words[0].lower() != ".dc":
+        return "Frequency", "Hz"
+    source = words[1]
+    if source.upper() == "TEMP":
+        return "Temperature", "°C"
+    return source, {"V": "V", "I": "A", "R": "Ω"}[source[0].upper()]
+
+
+def y_axis(signals: list[str]) -> tuple[str, str]:
+    """The name and unit of the axis for one plot's traces."""
+    if signals[0].endswith("(gain)"):
+        return "Gain", "dB"
+    if signals[0].endswith("noise_spectrum"):
+        return "Noise density", "V/√Hz"
+    return ("Current", "A") if signals[0].startswith("I(") else ("Voltage", "V")
+
+
+def split_sweeps(xs: list[float], ys: list[float]) -> tuple[list[float], list[float]]:
+    """Put a gap between the curves of a nested DC sweep, where x jumps back to its start."""
+    out_x, out_y = xs[:1], ys[:1]
+    for previous, x, y in zip(xs, xs[1:], ys[1:]):
+        if x < previous:
+            out_x.append(math.nan)
+            out_y.append(math.nan)
+        out_x.append(x)
+        out_y.append(y)
+    return out_x, out_y
+
+
+def draw(data: Path, traces: list[tuple[str, str, str]], command: str, svg: Path) -> None:
+    """Plot an ngspice wrdata file, which holds an x and a y column per trace."""
+    # Imported here so that checking results needs no plotting library.
+    import matplotlib
+    from matplotlib.figure import Figure
+    from matplotlib.ticker import EngFormatter
+
+    rows = [[float(v) for v in line.split()] for line in data.read_text(encoding="utf-8").splitlines()]
+    columns = [list(c) for c in zip(*rows)]
+    if len(columns) != 2 * len(traces):
+        raise RuntimeError(f"{data.name} has {len(columns)} columns for {len(traces)} traces")
+
+    # The fixed salt, with no date in the metadata, makes the same data give the same file.
+    matplotlib.rcParams.update({"svg.hashsalt": "simulate", "font.size": 11})
+    figure = Figure(figsize=(8, 4), facecolor=PAPER, layout="constrained")
+    axes = figure.add_subplot(facecolor=PAPER)
+    for (signal, color, _), xs, ys in zip(traces, columns[::2], columns[1::2]):
+        rgb = [int(v) / 255 for v in re.findall(r"\d+", color)[:3]]
+        axes.plot(*split_sweeps(xs, ys), color=rgb, label=signal, linewidth=1.6)
+    axes.margins(x=0)
+    axes.grid(color=GRID, linewidth=0.8)
+    if command.split()[0].lower() in (".ac", ".noise"):
+        axes.set_xscale("log")
+        axes.grid(which="minor", color=GRID, linewidth=0.4)
+    axes.spines[["top", "right"]].set_visible(False)
+    for axis, (name, unit) in ((axes.xaxis, x_axis(command)), (axes.yaxis, y_axis([t[0] for t in traces]))):
+        axis.set_label_text(name)
+        axis.set_major_formatter("{x:g} dB" if unit == "dB" else EngFormatter(unit))
+    figure.legend(loc="outside upper left", ncols=len(traces), frameon=False)
+    figure.savefig(svg, metadata={"Date": None})
+
+
 def plot(example: Path, out_dir: Path) -> list[str]:
     tabs = [t for t in workbook_tabs(example) if t.get("traces")]
     if not tabs:
@@ -188,37 +256,41 @@ def plot(example: Path, out_dir: Path) -> list[str]:
     errors = []
     for tab in tabs:
         analysis = tab["analysis"].lower()
-        exprs, skipped = [], []
+        traces, skipped = [], []
         for trace in tab["traces"]:
             expr = trace_expression(trace["signal"])
-            (exprs if expr else skipped).append(expr or trace["signal"])
+            if expr:
+                traces.append((trace["signal"], trace["color"], expr))
+            else:
+                skipped.append(trace["signal"])
         # A trace left out would leave the published plot short of what the workbook
         # shows, so any untranslated trace fails the run; the rest still plot.
         if skipped:
             errors.append(f"{example.name}: {analysis}: no ngspice expression for traces {skipped}")
         # One axis per plot, so currents (often mA) get their own beside the voltages.
         plots = {
-            f"{analysis}.svg": [e for e in exprs if "#branch" not in e],
-            f"{analysis}-current.svg": [e for e in exprs if "#branch" in e],
+            analysis: [t for t in traces if "#branch" not in t[2]],
+            f"{analysis}-current": [t for t in traces if "#branch" in t[2]],
         }
-        plots = {svg: group for svg, group in plots.items() if group}
+        plots = {name: group for name, group in plots.items() if group}
         if not plots:
             continue
-        control = ["set hcopydevtype=svg", "set color0=white", "set color1=black"]
-        control += [f"hardcopy {svg} {' '.join(group)}" for svg, group in plots.items()]
+        control = [f"wrdata {name}.txt {' '.join(expr for _, _, expr in group)}" for name, group in plots.items()]
+        (command,) = [c for c in tab["commands"] if c not in KICAD_ENTRIES]
         with tempfile.TemporaryDirectory() as tmp:
             try:
                 run_deck(example, Path(tmp), tab, control)
             except (RuntimeError, subprocess.CalledProcessError) as e:
                 errors.append(f"{example.name}: {analysis}: {e}")
                 continue
-            for svg in plots:
-                if not (Path(tmp) / svg).is_file():
-                    errors.append(f"{example.name}: {analysis}: ngspice wrote no {svg}")
+            for name, group in plots.items():
+                data = Path(tmp) / f"{name}.txt"
+                if not data.is_file():
+                    errors.append(f"{example.name}: {analysis}: ngspice wrote no {data.name}")
                     continue
-                dest = out_dir / example.name / svg
+                dest = out_dir / example.name / f"{name}.svg"
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(Path(tmp) / svg, dest)
+                draw(data, group, command, dest)
                 print(f"{example.name}: {analysis}: {dest.relative_to(out_dir)}")
     return errors
 

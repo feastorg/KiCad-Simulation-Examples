@@ -18,7 +18,7 @@ jobs:
       - name: Install tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends just ngspice shellcheck git
+          apt-get install -y --no-install-recommends just ngspice python3-matplotlib shellcheck git
 
       - name: Versions
         run: |
