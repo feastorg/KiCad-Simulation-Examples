@@ -38,10 +38,12 @@ jobs:
       - name: Install tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ngspice librsvg2-bin python3-matplotlib python3-pil
+          apt-get install -y --no-install-recommends ngspice librsvg2-bin
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Render schematics
-        run: bash scripts/build_docs.sh
+        run: uv run --locked bash scripts/build_docs.sh
 
       - name: Upload generated docs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -64,11 +66,10 @@ jobs:
         run: |
           rsync -a --delete _generated_docs/ docs/
 
-      - name: Install Python deps
-        run: pip install pyyaml
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Inject FEAST theme assets
-        run: python3 scripts/inject_feast_assets.py
+        run: uv run --locked python scripts/inject_feast_assets.py
 
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

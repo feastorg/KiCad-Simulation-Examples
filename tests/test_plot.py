@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Tests of plotting in scripts/simulate.py, with kicad-cli, ngspice and matplotlib stubbed."""
 
-import importlib.util
 import json
 import re
 import subprocess
@@ -93,14 +92,11 @@ class PlotTraces(unittest.TestCase):
         self.assertEqual([i for i, x in enumerate(xs) if x != x], [3])
 
 
-@unittest.skipUnless(importlib.util.find_spec("matplotlib"), "matplotlib is not installed")
 class Draw(unittest.TestCase):
     def draw(self, command, *traces):
         """Draw three points per trace and return the axes; trace n has y = n + 1 to n + 3."""
-        from matplotlib.figure import Figure
-
         rows = [" ".join(f"{10**i} {i + n + 1}" for n in range(len(traces))) for i in range(3)]
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(Figure, "savefig", autospec=True) as save:
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(simulate.Figure, "savefig", autospec=True) as save:
             data = Path(tmp) / "tran.txt"
             data.write_text("\n".join(rows), encoding="utf-8")
             simulate.draw(data, list(traces), command, Path(tmp) / "tran.svg")

@@ -1,0 +1,10 @@
+[project]
+name = "kicad-simulation-examples"
+version = "0.0.0"
+description = "The scripts that check, plot and publish the KiCad simulation examples"
+requires-python = ">=3.13"
+license = "CC0-1.0"
+dependencies = ["matplotlib", "pillow", "pyyaml"]
+
+[tool.uv]
+package = false

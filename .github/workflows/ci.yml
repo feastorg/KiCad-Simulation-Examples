@@ -18,7 +18,9 @@ jobs:
       - name: Install tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends just ngspice python3-matplotlib shellcheck git
+          apt-get install -y --no-install-recommends just ngspice shellcheck git
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Versions
         run: |
