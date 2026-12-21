@@ -91,7 +91,7 @@ deletes any other trace. Turn on **Save all currents** or **Save all power dissi
 the tab's settings, or name the signal in a `.save` directive on the sheet.
 
 **The run stops with "timestep too small".** Scroll up in the console before anything else.
-If an earlier line says `singular matrix: check node`, it names the node at fault. Look there
+If an earlier line says `singular matrix: check node`, it names the node or source at fault. Look there
 for an unconnected pin, a misspelled net name, or two voltage sources in parallel. If there is
 no such line, check the pin assignments of your models and that every supply is connected.
 Fast switching can cause it too: the

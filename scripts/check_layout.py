@@ -10,6 +10,8 @@ import sys
 import tomllib
 from pathlib import Path
 
+from generate_sim_pages import OTHER_TITLES
+
 ROOT = Path(__file__).resolve().parents[1]
 # User-local KiCad state, or files no simulation uses.
 UNTRACKED_SUFFIXES = (".kicad_prl", ".kicad_pcb")
@@ -40,12 +42,28 @@ def check_readme(text: str) -> list[str]:
     title, _, rest = text.partition("\n")
     first_paragraph = rest.strip().partition("\n\n")[0]
     errors = []
-    if not title.startswith("# "):
+    if not re.match(r"# +\S", title):
         errors.append("must start with a '# ' title")
-    if "\n" in first_paragraph or "](" in first_paragraph:
+    if not first_paragraph or first_paragraph.startswith("#"):
+        errors.append("must open with a paragraph saying what the circuit shows")
+    elif "\n" in first_paragraph or "](" in first_paragraph:
         errors.append("must have a first paragraph of one line with no links: other pages repeat it")
     if "\n## How To Run\n" not in text:
         errors.append("must have a '## How To Run' section: the plots go before it")
+    return errors
+
+
+def check_titles(sim_dirs: list[Path], taken: set[str]) -> list[str]:
+    """The site finds a page's parent by title, so no two pages may share one."""
+    errors, owners = [], {title: "another page of the site" for title in taken}
+    for sim_dir in sim_dirs:
+        readme = sim_dir / "README.md"
+        if not readme.is_file():
+            continue
+        title = readme.read_text(encoding="utf-8").partition("\n")[0].removeprefix("#").strip()
+        if title in owners:
+            errors.append(f"{sim_dir.name}: README.md title '{title}' is already used by {owners[title]}")
+        owners.setdefault(title, sim_dir.name)
     return errors
 
 
@@ -98,13 +116,14 @@ def check_traces(sim_dir: Path) -> list[str]:
     return errors
 
 
-def check_chapters(names: set[str]) -> list[str]:
+def read_chapters() -> list[dict]:
+    return tomllib.loads((ROOT / "simulations" / "chapters.toml").read_text(encoding="utf-8"))["chapter"]
+
+
+def check_chapters(names: set[str], chapters: list[dict]) -> list[str]:
     """Every example belongs to exactly one chapter, and every chapter entry exists."""
-    path = ROOT / "simulations" / "chapters.toml"
-    if not path.is_file():
-        return ["simulations/chapters.toml: missing"]
     listed: list[str] = []
-    for chapter in tomllib.loads(path.read_text(encoding="utf-8"))["chapter"]:
+    for chapter in chapters:
         listed += chapter["examples"]
     errors = [f"chapters.toml: {n} is listed {listed.count(n)} times" for n in sorted(set(listed)) if listed.count(n) > 1]
     errors += [f"chapters.toml: {n} is not an example folder" for n in sorted(set(listed) - names)]
@@ -130,7 +149,9 @@ def main() -> int:
         return 1
     errors = [e for d in sim_dirs for e in check_folder(d) + check_links(d) + check_traces(d)]
     errors += [f"{p}: must not be tracked" for p in tracked if p.endswith(UNTRACKED_SUFFIXES)]
-    errors += check_chapters({d.name for d in sim_dirs})
+    chapters = read_chapters()
+    errors += check_titles(sim_dirs, OTHER_TITLES | {c["title"] for c in chapters})
+    errors += check_chapters({d.name for d in sim_dirs}, chapters)
     for e in errors:
         print(f"error: {e}", file=sys.stderr)
     if errors:
