@@ -61,23 +61,43 @@ class Display:
     """A virtual display with KiCad's schematic editor open on one schematic."""
 
     def __init__(self, tmp: Path):
-        # KiCad keeps an instance lock in the temp directory, where parallel copies collide.
-        self.env = {**os.environ, "KICAD_CONFIG_HOME": str(tmp / "config"), "TMPDIR": str(tmp / "tmp")}
+        # Parallel copies collide on files KiCad creates in the home and temp directories.
+        home = tmp / "home"
+        self.env = {k: v for k, v in os.environ.items() if k != "DISPLAY" and not k.startswith("XDG_")}
+        self.env |= {"HOME": str(home), "TMPDIR": str(tmp / "tmp"), "KICAD_CONFIG_HOME": str(tmp / "config")}
+        home.mkdir()
         (tmp / "tmp").mkdir()
         self.log = open(tmp / "kicad.log", "w+", encoding="utf-8")
         self.procs: dict[str, subprocess.Popen] = {}
 
     def start(self, sch: Path) -> None:
-        # Xvfb picks a free display and writes its number. Without -noreset it restarts when
-        # its last client leaves, and KiCad can fail to connect.
-        read, write = os.pipe()
-        screen = f"{WIDTH}x{HEIGHT}x24"
-        self.spawn("Xvfb", "-displayfd", str(write), "-noreset", "-screen", "0", screen, pass_fds=[write])
-        os.close(write)
-        with open(read, encoding="ascii") as number:
-            self.env["DISPLAY"] = f":{number.readline().strip()}"
+        # Not -displayfd: it ignores lock files, and can take over a display already in use.
+        number = next((n for n in range(100, 1000) if self.start_xvfb(n)), None)
+        if number is None:
+            raise Failure("no free display from :100 to :999")
+        self.env["DISPLAY"] = f":{number}"
         self.wait("the virtual display", 10, lambda: self.run("xdotool", "getdisplaygeometry"))
         self.spawn("eeschema", str(sch))
+
+    def start_xvfb(self, number: int) -> bool:
+        """Start Xvfb on this display, unless another X server has or gets it."""
+        lock = Path(f"/tmp/.X{number}-lock")
+        if lock.exists():
+            return False
+        # Without -noreset, Xvfb restarts when its last client leaves, and KiCad can fail to connect.
+        self.spawn("Xvfb", f":{number}", "-noreset", "-screen", "0", f"{WIDTH}x{HEIGHT}x24")
+        xvfb = self.procs["Xvfb"]
+        end = time.monotonic() + 10
+        while time.monotonic() < end:
+            if lock.exists() and lock.read_text(encoding="ascii").strip() == str(xvfb.pid):
+                return True
+            if xvfb.poll() is not None:
+                if lock.exists():
+                    del self.procs["Xvfb"]
+                    return False
+                self.wait("the virtual display", 1, lambda: False)
+            time.sleep(0.05)
+        raise Failure(f"Xvfb did not lock display :{number} in 10 s")
 
     def spawn(self, *args: str, **kwargs) -> None:
         self.procs[args[0]] = subprocess.Popen(args, stdout=self.log, stderr=self.log, env=self.env, **kwargs)
