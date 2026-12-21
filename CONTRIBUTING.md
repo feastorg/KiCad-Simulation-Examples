@@ -8,6 +8,7 @@ circuit does, open an issue first so we can agree on what it should teach.
 ```sh
 just check   # shellcheck, compile and test the scripts, check the simulation folder layout
 just test    # check each expect.toml, then simulate and plot every example (needs kicad-cli, ngspice)
+just gui     # run every workbook tab in KiCad's simulator window, on a virtual display
 just docs    # build the site artifacts under docs/ (needs KiCad, ngspice, rsvg-convert, Pillow)
 ```
 
@@ -58,6 +59,11 @@ How to lay out an example and what its README needs is on the site:
   `simulations/buck-converter-open-loop` does for I(L1). List any other expression, such
   as `V(In1)-V(In2)`, in the workbook's `user_defined_signals`, as
   `simulations/rectifier-4d` does.
+- `just gui` opens each workbook tab in KiCad, runs it, and fails if a trace's color does
+  not appear in the plot or a trace is gone after a save. It does not read the console,
+  so it can't tell whether an `op`, `pz` or `tf` tab printed its results. Give each trace
+  in a tab its own color. If one curve exactly covers another, add the covered trace to
+  `HIDDEN` in `scripts/gui_check.py`. CI runs this and uploads a screenshot of every tab.
 - SPICE models sit next to the schematic that uses them and are referenced by a path
   relative to the project.
 - `docs/index.md`, `docs/simulations/`, `docs/assets/simulations/` and

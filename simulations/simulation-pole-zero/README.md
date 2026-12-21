@@ -18,7 +18,7 @@ The simulation gives the filter's poles at −4528 ± j4977 rad/s.
 
 ## How To Run
 
-Open `Simulation-Pole-Zero.kicad_sch` in KiCad, click **Simulate**, and run the PZ tab. There is no plot, and KiCad 10.0.8 shows no poles either: its console prints "Simulation results:" with nothing under it. To see them, run the same analysis in ngspice. Export the netlist and open it:
+Open `Simulation-Pole-Zero.kicad_sch` in KiCad, click **Simulate**, and run the PZ tab. There is no plot, and KiCad 10.0.8 shows no poles either: its console prints "Simulation results:" with nothing under it. KiCad 10.0.4 does list them there. To see them in any version, run the same analysis in ngspice. Export the netlist and open it:
 
 ```sh
 kicad-cli sch export netlist --format spice -o pole-zero.cir Simulation-Pole-Zero.kicad_sch
