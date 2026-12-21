@@ -27,7 +27,34 @@ class CheckLinks(unittest.TestCase):
         self.assertEqual(self.errors("../two/"), [])
         self.assertEqual(self.errors("https://ngspice.sourceforge.io/"), [])
         for link in ("../three/", "../two", "two.md"):
-            self.assertEqual(self.errors(link), [f"one: README.md links {link}, which is not an example"])
+            self.assertEqual(
+                self.errors(link),
+                [f"one: README.md links {link}: use ../<example>/ for an existing example, or an https:// address"],
+            )
+
+
+class CheckReadme(unittest.TestCase):
+    GOOD = "# RC Charge\n\nA step.\n\n## Circuit\n\nV1.\n\n## How To Run\n\nOpen it.\n"
+
+    def test_what_the_page_generator_needs(self):
+        self.assertEqual(check_layout.check_readme(self.GOOD), [])
+        for good, bad in (
+            ("# RC", "RC"),
+            ("A step.", "A step,\nwrapped."),
+            ("A step.", "A [step](../two/)."),
+            ("## How To Run", "## Running It"),
+        ):
+            self.assertEqual(len(check_layout.check_readme(self.GOOD.replace(good, bad))), 1, bad)
+
+
+class Main(unittest.TestCase):
+    def test_every_check_reaches_the_exit_status(self):
+        for name in ("check_folder", "check_links", "check_traces", "check_chapters"):
+            with (
+                mock.patch.object(check_layout, name, return_value=["broken"]),
+                contextlib.redirect_stderr(io.StringIO()),
+            ):
+                self.assertEqual(check_layout.main(), 1, name)
 
 
 class CheckTraces(unittest.TestCase):

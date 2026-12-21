@@ -34,8 +34,10 @@ How to lay out an example and what its README needs is on the site:
   kicad-cli sch export netlist --format spice -o before.cir <example>.kicad_sch
   ```
 
-- Link another example as `[RC charge](../rc-charge/)`. `just check` fails if the folder does
-  not exist.
+- A README's first paragraph is one line with no links, since other pages repeat it, and its
+  headings include `## How To Run`, which the plots go before.
+- Link another example as `[RC charge](../rc-charge/)`, and anything else by its `https://`
+  address. `just check` refuses other links, and images, which the site does not copy.
 - SPICE models sit next to the schematic that uses them and are referenced by a path
   relative to the project.
 

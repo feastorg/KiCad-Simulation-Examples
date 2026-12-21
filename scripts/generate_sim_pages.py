@@ -162,7 +162,7 @@ def render_site_index(chapters: list[dict], total: int) -> str:
         "{: .fs-6 .fw-300 }",
         "",
         "Each example works out by hand what the circuit should do, then shows what the simulation gives. "
-        "The analyses and plots are already set up, so you can open one, press run and compare.",
+        "The analyses and plots are already set up, so for nearly all of them you open the schematic, press run and compare.",
         "",
         f"[Get started]({BASE}/introduction-to-simulations/){{: .btn .btn-primary .mr-2 }} "
         f"[See all {total} examples]({BASE}/simulations/){{: .btn }}",

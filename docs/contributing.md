@@ -39,7 +39,7 @@ to follow.
 # Title
 
 One sentence: what the circuit shows, with its key figure. The chapter page repeats it, so
-it can't contain a link.
+it must be on one line and can't contain a link.
 
 ## Circuit
 
@@ -62,7 +62,7 @@ A change to make, and what it should do by the same formulas.
 
 Work the numbers out from the schematic first, then compare. If the two disagree, say why, or
 fix the circuit. Link another example as `[RC charge](../rc-charge/)`, which works on GitHub
-and on the site.
+and on the site. Leave images out: the page already gets the schematic and the plots.
 
 ## The checks
 

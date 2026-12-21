@@ -21,10 +21,11 @@ peak for the 10 Ω one, and the simulation gives 1.605 V.*
 
 ## Run one
 
-You need [KiCad 10](https://www.kicad.org/download/) and nothing else.
+You need [KiCad 10](https://www.kicad.org/download/). Two examples, pole-zero and transfer
+function, also need ngspice on its own, because KiCad 10.0.8 does not show their results.
 
 1. Clone this repository, or download and unzip the examples.
-2. Open a schematic, such as `simulations/rc-lowpass/RC-Lowpass.kicad_sch`.
+2. Open a schematic, such as `RC-Lowpass.kicad_sch` in the `rc-lowpass` folder.
 3. Choose **Inspect > Simulator**, pick a tab and press **R**. The analyses are already set up.
 
 ## What's inside

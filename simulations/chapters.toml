@@ -20,7 +20,7 @@ examples = [
 [[chapter]]
 slug = "passive-rc-rl"
 title = "Passive RC and RL"
-summary = "Time constants, corner frequencies and phase in one-capacitor and one-inductor circuits."
+summary = "Time constants, corner frequencies and phase in resistor-capacitor and resistor-inductor circuits."
 cover = "rc-charge/tran.svg"
 examples = [
     "rc-charge",

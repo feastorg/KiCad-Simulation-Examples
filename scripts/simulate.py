@@ -207,8 +207,9 @@ def y_axis(signals: list[str]) -> tuple[str, str]:
 def split_sweeps(xs: list[float], ys: list[float]) -> tuple[list[float], list[float]]:
     """Put a gap between the curves of a nested DC sweep, where x jumps back to its start."""
     out_x, out_y = xs[:1], ys[:1]
+    direction = xs[1] - xs[0]  # a sweep may run downwards
     for previous, x, y in zip(xs, xs[1:], ys[1:]):
-        if x < previous:
+        if (x - previous) * direction < 0:
             out_x.append(math.nan)
             out_y.append(math.nan)
         out_x.append(x)

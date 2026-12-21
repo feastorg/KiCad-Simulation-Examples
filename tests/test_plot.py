@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests of plotting in scripts/simulate.py, with kicad-cli, ngspice and matplotlib stubbed."""
 
+import importlib.util
 import json
 import re
 import subprocess
@@ -60,12 +61,43 @@ class PlotTraces(unittest.TestCase):
         self.assertEqual(simulate.x_axis(".dc R1 1k 10k 100"), ("R1", "Ω"))
         self.assertEqual(simulate.x_axis(".dc TEMP -40 85 5"), ("Temperature", "°C"))
         self.assertEqual(simulate.y_axis(["I(R1) (gain)"]), ("Gain", "dB"))
+        self.assertEqual(simulate.y_axis(["I(R1)"]), ("Current", "A"))
+        self.assertEqual(simulate.y_axis(["onoise_spectrum"]), ("Noise density", "V/√Hz"))
 
     def test_nested_sweep_leaves_a_gap_where_x_jumps_back(self):
         xs, ys = simulate.split_sweeps([0, 1, 2, 0, 1, 2], [0, 5, 5, 0, 9, 9])
         self.assertEqual([x for x in xs if x == x], [0, 1, 2, 0, 1, 2])
         self.assertTrue(xs[3] != xs[3] and ys[3] != ys[3])
-        self.assertEqual(simulate.split_sweeps([0, 1], [2, 3]), ([0, 1], [2, 3]))
+        for whole in ([0, 1, 2], [2, 1, 0]):
+            self.assertEqual(simulate.split_sweeps(whole, [5, 6, 7]), (whole, [5, 6, 7]))
+
+
+@unittest.skipUnless(importlib.util.find_spec("matplotlib"), "matplotlib is not installed")
+class Draw(unittest.TestCase):
+    def draw(self, command, *traces):
+        """Draw three points per trace and return the axes; trace n has y = n + 1 to n + 3."""
+        from matplotlib.figure import Figure
+
+        rows = [" ".join(f"{10**i} {i + n + 1}" for n in range(len(traces))) for i in range(3)]
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(Figure, "savefig", autospec=True) as save:
+            data = Path(tmp) / "tran.txt"
+            data.write_text("\n".join(rows), encoding="utf-8")
+            simulate.draw(data, list(traces), command, Path(tmp) / "tran.svg")
+        return save.call_args.args[0].axes[0]
+
+    def test_each_trace_keeps_its_name_color_and_data(self):
+        axes = self.draw(".tran 1 100", ("V(In)", "rgb(255, 0, 0)", "v(in)"), ("V(Out)", "rgb(0, 0, 255)", "v(out)"))
+        lines = [(l.get_label(), l.get_color(), list(l.get_xdata()), list(l.get_ydata())) for l in axes.lines]
+        self.assertEqual(
+            lines, [("V(In)", [1, 0, 0], [1, 10, 100], [1, 2, 3]), ("V(Out)", [0, 0, 1], [1, 10, 100], [2, 3, 4])]
+        )
+        self.assertEqual((axes.get_xscale(), axes.get_xlabel(), axes.get_ylabel()), ("linear", "Time", "Voltage"))
+        self.assertEqual(axes.yaxis.get_major_formatter()(0.002), "2 mV")
+
+    def test_frequency_sweeps_are_logarithmic(self):
+        axes = self.draw(".ac dec 10 1 100", ("I(R1) (gain)", "rgb(0, 0, 0)", "db(r1#branch)"))
+        self.assertEqual((axes.get_xscale(), axes.get_ylabel()), ("log", "Gain"))
+        self.assertEqual(axes.yaxis.get_major_formatter()(-3), "−3 dB")
 
 
 if __name__ == "__main__":

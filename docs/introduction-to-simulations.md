@@ -13,7 +13,7 @@ that ships with it, and plots what comes back.
 
 ## Run an example
 
-You need KiCad 10. Nothing else has to be installed.
+All you need is KiCad 10.
 
 1. [Download the full kit]({{ site.baseurl }}/assets/downloads/schematics-kit.zip) and unzip
    it, or clone [the repository](https://github.com/feastorg/KiCad-Simulation-Examples).
@@ -35,8 +35,8 @@ run fails.
 ## Change something
 
 Go back to the schematic, change R1 from `10` to `100`, and run again. The
-corner drops tenfold. Every example ends with a few changes like this one, under *Try This*,
-and says what each should do.
+corner drops tenfold. Most examples end with changes like this one to try, and say what each
+should do.
 
 ## Which analysis?
 
@@ -52,6 +52,9 @@ An analysis is a question about the circuit. These are the ones the library uses
 | Where are its poles? | Pole-zero, `.pz` | [Pole-Zero Analysis]({{ site.baseurl }}/simulations/simulation-pole-zero/) |
 | What are its DC gain and its input and output impedance? | Transfer function, `.tf` | [Transfer Function]({{ site.baseurl }}/simulations/simulation-transfer-function/) |
 
+KiCad 10.0.8 runs the last two but doesn't show their results. Their pages explain how to read
+them by running ngspice yourself, which is a separate install.
+
 ## Simulate your own circuit
 
 A schematic drawn for a board usually needs three things before it will run.
@@ -61,7 +64,9 @@ A schematic drawn for a board usually needs three things before it will run.
 **A source.** A connector supplies nothing in a simulation. Add a source from the
 `Simulation_SPICE` symbol library, such as `VDC`, `VSIN` or `VPULSE`.
 
-**A model for every part.** Resistors, capacitors and inductors get an ideal one from their
+**A model for every part, or no part.** Connectors, mounting holes and the like have no model,
+and one of them is enough to stop the run. Open each one's properties and tick
+**Exclude from simulation**. Resistors, capacitors and inductors get an ideal model from their
 value. Anything else needs a model: open the symbol's properties and click
 **Simulation Model**. Choose one of KiCad's built-in models, or load a file from the part's
 manufacturer, as [Vendor Models]({{ site.baseurl }}/simulations/simulation-vendor-model/) does.
@@ -85,12 +90,14 @@ a global label is `V(Out)`. An expression in a behavioral source must use the ex
 deletes any other trace. Turn on **Save all currents** or **Save all power dissipations** in
 the tab's settings, or name the signal in a `.save` directive on the sheet.
 
-**The run stops with "singular matrix".** Some node has no DC path to ground. Look for an
-unconnected pin, or a misspelled net name.
-
-**The run stops with "timestep too small".** ngspice could not follow a sudden change, such
-as a switch turning off. The [buck converter]({{ site.baseurl }}/simulations/buck-converter-open-loop/) shows
-one cause and its fix.
+**The run stops with "timestep too small".** Scroll up in the console before anything else.
+If an earlier line says `singular matrix: check node`, it names the node at fault. Look there
+for an unconnected pin, a misspelled net name, or two voltage sources in parallel. If there is
+no such line, check the pin assignments of your models and that every supply is connected.
+Fast switching can cause it too: the
+[buck converter]({{ site.baseurl }}/simulations/buck-converter-open-loop/) shows one case and
+its fix. If the run finishes despite a singular matrix warning, check that node's voltage
+before you trust the result.
 
 **The result looks wrong and you can't see why.** Run an operating point first. If a
 bias voltage is wrong there, the AC and transient results built on it are wrong too.
