@@ -13,8 +13,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # User-local KiCad state, or files no simulation uses.
 UNTRACKED_SUFFIXES = (".kicad_prl", ".kicad_pcb")
-# The tab setting that makes KiCad list each kind of signal.
-SIGNAL_SETTINGS = {"V(": ".save all", "I(": ".probe alli", "P(": ".probe allp"}
+# The tab setting that makes KiCad list each kind of signal, and the analyses it does so for.
+SIGNAL_SETTINGS = {
+    "V": (".save all", {"TRAN", "DC", "AC", "FFT"}),
+    "I": (".probe alli", {"TRAN", "DC", "AC"}),
+    "P": (".probe allp", {"TRAN", "DC"}),
+}
 
 
 def check_folder(sim_dir: Path) -> list[str]:
@@ -34,9 +38,10 @@ def check_folder(sim_dir: Path) -> list[str]:
 def check_traces(sim_dir: Path) -> list[str]:
     """KiCad drops a workbook trace whose signal it does not list, and saving then deletes it.
 
-    It lists a signal when the tab's setting for that kind is on, or when a .save or .probe
-    directive on the sheet names it, in upper case (rebuildSignalsList,
-    simulator_frame_ui.cpp at tag 10.0.8).
+    It lists V(net), I(part) and P(part) when the tab's setting for that kind is on, the
+    noise spectra on a NOISE tab, whatever a .save or .probe directive on the sheet names, in
+    upper case, and the workbook's user-defined signals. Any other expression, such as
+    V(a)-V(b), must be user-defined (rebuildSignalsList, simulator_frame_ui.cpp at tag 10.0.8).
     """
     named = set()
     for sch in sim_dir.glob("*.kicad_sch"):
@@ -49,15 +54,21 @@ def check_traces(sim_dir: Path) -> list[str]:
     for wbk in sim_dir.glob("*.wbk"):
         book = json.loads(wbk.read_text(encoding="utf-8"))
         for tab in book["tabs"]:
-            for signal in [t["signal"] for t in tab.get("traces", [])]:
-                setting = SIGNAL_SETTINGS.get(signal[:2])
-                if setting is None or signal in book["user_defined_signals"]:
+            for trace in tab.get("traces", []):
+                # An AC trace is a signal's gain or phase; KiCad adds the suffix itself.
+                signal = re.sub(r" \((gain|phase)\)$", "", trace["signal"])
+                if signal in named or signal in book["user_defined_signals"]:
                     continue
-                if setting not in tab["commands"] and signal not in named:
-                    errors.append(
-                        f"{sim_dir.name}: KiCad drops the {tab['analysis']} trace {signal}: "
-                        f"the tab has no {setting}, and no .save directive names it"
-                    )
+                if tab["analysis"] == "NOISE" and signal in ("inoise_spectrum", "onoise_spectrum"):
+                    continue
+                if single := re.fullmatch(r"([VIP])\([^()]*\)", signal):
+                    setting, analyses = SIGNAL_SETTINGS[single[1]]
+                    if setting in tab["commands"] and tab["analysis"] in analyses:
+                        continue
+                errors.append(
+                    f"{sim_dir.name}: KiCad drops the {tab['analysis']} trace {signal}: no tab setting "
+                    "lists it, no .save directive names it, and it is not a user-defined signal"
+                )
     return errors
 
 

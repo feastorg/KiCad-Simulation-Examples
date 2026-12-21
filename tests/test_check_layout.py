@@ -1,10 +1,13 @@
 """Tests of scripts/check_layout.py."""
 
+import contextlib
 import importlib.util
-import shutil
+import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("check_layout", ROOT / "scripts" / "check_layout.py")
@@ -13,28 +16,60 @@ spec.loader.exec_module(check_layout)
 
 
 class CheckTraces(unittest.TestCase):
-    def setUp(self):
-        tmp = self.enterContext(tempfile.TemporaryDirectory())
-        self.example = Path(tmp) / "buck"
-        shutil.copytree(ROOT / "simulations" / "buck-converter-open-loop", self.example)
-        (self.sch,) = self.example.glob("*.kicad_sch")
+    def errors(self, signal, analysis="TRAN", settings=(), directive="", user=()):
+        """Check an example with one trace; directive is the text item on its sheet."""
+        with tempfile.TemporaryDirectory() as tmp:
+            example = Path(tmp)
+            (example / "a.kicad_sch").write_text(f'(kicad_sch (text "{directive}"))', encoding="utf-8")
+            tab = {"analysis": analysis, "commands": list(settings), "traces": [{"signal": signal}]}
+            book = {"tabs": [tab], "user_defined_signals": list(user)}
+            (example / "a.wbk").write_text(json.dumps(book), encoding="utf-8")
+            return check_layout.check_traces(example)
 
-    def replace_directive(self, new: str) -> None:
-        text = self.sch.read_text(encoding="utf-8")
-        self.assertEqual(text.count("\\n.save I(L1)"), 1)
-        self.sch.write_text(text.replace("\\n.save I(L1)", new), encoding="utf-8")
+    def assert_listed(self, *args, **kwargs):
+        self.assertEqual(self.errors(*args, **kwargs), [])
 
-    def test_accepts_a_trace_a_save_directive_names(self):
-        self.assertEqual(check_layout.check_traces(self.example), [])
+    def assert_dropped(self, *args, **kwargs):
+        self.assertEqual(len(self.errors(*args, **kwargs)), 1)
 
-    def test_refuses_a_trace_nothing_lists(self):
-        self.replace_directive("")
-        (error,) = check_layout.check_traces(self.example)
-        self.assertIn("KiCad drops the TRAN trace I(L1)", error)
+    def test_a_setting_lists_its_own_kind(self):
+        settings = {"V(/Out)": ".save all", "I(Q1:c)": ".probe alli", "P(R1)": ".probe allp"}
+        for signal, setting in settings.items():
+            with self.subTest(signal=signal):
+                self.assert_listed(signal, settings=[setting])
+                self.assert_dropped(signal, settings=set(settings.values()) - {setting})
 
-    def test_refuses_a_trace_when_the_directive_names_another(self):
-        self.replace_directive("\\n.save I(L2)")
-        self.assertEqual(len(check_layout.check_traces(self.example)), 1)
+    def test_a_setting_lists_nothing_in_other_analyses(self):
+        self.assert_dropped("P(R1)", analysis="AC", settings=[".probe allp"])
+
+    def test_a_directive_lists_the_signal_it_names(self):
+        for directive in (".save", ".probe"):
+            with self.subTest(directive=directive):
+                self.assert_listed("I(L1)", directive=f".options method=gear\\n{directive} I(L1)")
+                self.assert_dropped("I(L1)", directive=f"{directive} I(L2)")
+
+    def test_a_directive_lists_the_name_in_upper_case(self):
+        self.assert_dropped("V(Out)", directive=".save V(Out)")
+
+    def test_an_expression_must_be_user_defined(self):
+        self.assert_dropped("V(In1)-V(In2)", settings=[".save all"])
+        self.assert_listed("V(In1)-V(In2)", user=["V(In1)-V(In2)"])
+
+    def test_the_gain_suffix_is_not_part_of_the_name(self):
+        self.assert_listed("V(Out) (gain)", analysis="AC", settings=[".save all"])
+        self.assert_listed("I(L1) (gain)", analysis="AC", directive=".save I(L1)")
+        self.assert_listed("V(A)-V(B) (phase)", analysis="AC", user=["V(A)-V(B)"])
+
+    def test_the_noise_spectra_are_listed_on_a_noise_tab(self):
+        self.assert_listed("onoise_spectrum", analysis="NOISE")
+        self.assert_dropped("onoise_spectrum")
+
+    def test_main_reports_a_dropped_trace(self):
+        self.enterContext(mock.patch.object(check_layout, "check_traces", lambda sim_dir: ["dropped"]))
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(check_layout.main(), 1)
+        self.assertIn("error: dropped", err.getvalue())
 
 
 if __name__ == "__main__":
