@@ -5,7 +5,7 @@ Render each simulation's schematic with kicad-cli.
 Outputs, per example:
   docs/assets/simulations/<sim>/schematic.pdf   the full sheet, with title block
   docs/assets/simulations/<sim>/schematic.svg   the drawing alone, without the sheet
-  docs/assets/simulations/<sim>/schematic.png   that drawing, cropped to its content
+  docs/assets/simulations/<sim>/schematic.png   that drawing, cropped to its content, with long blank gaps closed up
 """
 
 from __future__ import annotations
@@ -24,12 +24,30 @@ OUT_ROOT = ROOT / "docs" / "assets" / "simulations"
 
 PNG_WIDTH = 2400  # pixels for the whole sheet before cropping
 CROP_MARGIN = 40  # pixels of background kept around the drawing
+MAX_GAP = 80  # pixels of blank height kept between parts of the drawing
 EDGE = 4  # pixels at the image edge ignored when finding the drawing
 
 
 def die(message: str) -> None:
     print(f"error: {message}", file=sys.stderr)
     sys.exit(1)
+
+
+def close_gaps(image: Image.Image, used_rows: list[int]) -> Image.Image:
+    """Shorten each run of blank rows to MAX_GAP.
+
+    Many sheets put the sources far below the circuit. No wire crosses a blank row, so
+    closing the gap only moves the two parts of the drawing together.
+    """
+    keep, blank = [], 0
+    for y, used in enumerate(used_rows):
+        blank = 0 if used else blank + 1
+        if blank <= MAX_GAP:
+            keep.append(y)
+    closed = Image.new("RGB", (image.width, len(keep)))
+    for target, y in enumerate(keep):
+        closed.paste(image.crop((0, y, image.width, y + 1)), (0, target))
+    return closed
 
 
 def crop_to_content(png: Path) -> None:
@@ -42,14 +60,14 @@ def crop_to_content(png: Path) -> None:
     if box is None:
         die(f"{png}: the rendered schematic is empty")
     left, top, right, bottom = (box[0] + EDGE, box[1] + EDGE, box[2] + EDGE, box[3] + EDGE)
-    image.crop(
-        (
-            max(left - CROP_MARGIN, 0),
-            max(top - CROP_MARGIN, 0),
-            min(right + CROP_MARGIN, width),
-            min(bottom + CROP_MARGIN, height),
-        )
-    ).save(png, optimize=True)
+    area = (
+        max(left - CROP_MARGIN, 0),
+        max(top - CROP_MARGIN, 0),
+        min(right + CROP_MARGIN, width),
+        min(bottom + CROP_MARGIN, height),
+    )
+    _, used_rows = mask.crop(area).getprojection()
+    close_gaps(image.crop(area), used_rows).save(png, optimize=True)
 
 
 def render_sim(sim_dir: Path) -> None:

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Inject FEAST theme assets (_sass and _includes) into docs/ when
-color_scheme: feast is specified in docs/_config.yml.
+color_scheme: feast is specified in docs/_config.yml, and add this site's own
+styles, docs/_styles/site.scss, to them.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from pathlib import Path
 import yaml
 
 CONFIG_PATH = Path("docs/_config.yml")
+SITE_STYLES = Path("docs/_styles/site.scss")
 TEMP_CLONE_DIR = Path("_feast_temp")
 REMOTE_REPO_URL = "https://github.com/feastorg/feastorg.github.io.git"
 # The theme assets are taken from this commit, so the site only changes when it is bumped.
@@ -69,6 +71,8 @@ def copy_theme_assets() -> None:
         if dst.exists():
             shutil.rmtree(dst)
         shutil.copytree(src, dst)
+    with Path("docs/_sass/custom/custom.scss").open("a", encoding="utf-8") as custom:
+        custom.write(SITE_STYLES.read_text(encoding="utf-8"))
 
 
 def safe_rmtree(path: Path) -> bool:

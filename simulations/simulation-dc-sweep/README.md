@@ -1,4 +1,4 @@
-# Simulation DC Sweep
+# DC Sweep
 
 The `.dc` analysis: repeat the operating point while stepping a source, shown on a divider swept from 0 to 12 V.
 
@@ -15,9 +15,9 @@ The simulation gives 2.000 V and 6.000 V.
 
 ## How To Run
 
-Open `Simulation-DC-sweep.kicad_sch` in KiCad, click **Simulate**, and run the DC tab. It plots V(In) and V(Out) against V1.
+Open `Simulation-DC-sweep.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the DC tab. It plots V(In) and V(Out) against V1.
 
 ## Try This
 
-- A divider is linear, so this sweep only draws straight lines. The same analysis traces a diode's or a transistor's curves: see Simulation Diode Characteristics and Simulation NPN Characteristics.
-- A `.dc` can also sweep a resistor's value. The KiCad Simulation Commands example shows `.dc R9 10 1k 10`.
+- A divider is linear, so this sweep only draws straight lines. The same analysis traces a diode's or a transistor's curves: see the [diode curve](../simulation-diode-characteristics/) and the [NPN output curves](../simulation-npn-characteristics/).
+- A `.dc` can also sweep a resistor's value. The [command cheat sheet](../kicad-simulation-commands/) shows `.dc R9 10 1k 10`.

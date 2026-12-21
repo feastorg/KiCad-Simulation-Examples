@@ -1,4 +1,4 @@
-# RC Highpass
+# RC High-Pass Filter
 
 A first-order RC high-pass filter with its −3 dB corner at 15.9 Hz.
 
@@ -16,8 +16,8 @@ The simulation puts the −3 dB point at 15.95 Hz and the gain at 1 kHz at 1.000
 
 ## How To Run
 
-Open `RC-Highpass.kicad_sch` in KiCad, click **Simulate**, and run the AC and transient tabs. The AC tab plots the gain of V(In) and V(Out); the transient tab plots both voltages.
+Open `RC-Highpass.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the AC and transient tabs. The AC tab plots the gain of V(In) and V(Out); the transient tab plots both voltages.
 
 ## Try This
 
-- Compare RC Lowpass, which swaps the two parts. Here the capacitor blocks DC and low frequencies.
+- Compare the [RC low-pass filter](../rc-lowpass/), which swaps the two parts. Here the capacitor blocks DC and low frequencies.

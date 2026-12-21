@@ -1,4 +1,4 @@
-# Simulation AC Sweep
+# AC Sweep
 
 The `.ac` analysis: the small-signal response across frequency, shown on an RC low-pass with its corner at 159 Hz.
 
@@ -15,9 +15,9 @@ The simulation gives a −3 dB point at 158.8 Hz and a gain of 0.0995 at 1.59 kH
 
 ## How To Run
 
-Open `Simulation-AC-sweep.kicad_sch` in KiCad, click **Simulate**, and run the AC tab. It plots the gain of V(In) and V(Out).
+Open `Simulation-AC-sweep.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the AC tab. It plots the gain of V(In) and V(Out).
 
 ## Try This
 
-- RC Lowpass is the same circuit with R and C chosen for a 15.9 kHz corner. This example is about reading the AC plot; that one is about the filter.
+- The [RC low-pass filter](../rc-lowpass/) is the same circuit with R and C chosen for a 15.9 kHz corner. This example is about reading the AC plot; that one is about the filter.
 - Plot the phase of V(Out) as well: it passes −45° at the corner.

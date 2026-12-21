@@ -30,9 +30,35 @@ def check_folder(sim_dir: Path) -> list[str]:
     readme = sim_dir / "README.md"
     if not readme.is_file():
         errors.append(f"{sim_dir.name}: missing README.md")
-    elif not readme.read_text(encoding="utf-8").startswith("# "):
-        errors.append(f"{sim_dir.name}: README.md must start with a '# ' title")
+    else:
+        errors += [f"{sim_dir.name}: README.md {e}" for e in check_readme(readme.read_text(encoding="utf-8"))]
     return errors
+
+
+def check_readme(text: str) -> list[str]:
+    """What scripts/generate_sim_pages.py needs to build the example's page."""
+    title, _, rest = text.partition("\n")
+    first_paragraph = rest.strip().partition("\n\n")[0]
+    errors = []
+    if not title.startswith("# "):
+        errors.append("must start with a '# ' title")
+    if "\n" in first_paragraph or "](" in first_paragraph:
+        errors.append("must have a first paragraph of one line with no links: other pages repeat it")
+    if "\n## How To Run\n" not in text:
+        errors.append("must have a '## How To Run' section: the plots go before it")
+    return errors
+
+
+def check_links(sim_dir: Path) -> list[str]:
+    """A README links another example as ../<folder>/, which works on GitHub and on the site."""
+    readme = sim_dir / "README.md"
+    links = re.findall(r"\]\(([^)]+)\)", readme.read_text(encoding="utf-8")) if readme.is_file() else []
+    return [
+        f"{sim_dir.name}: README.md links {link}: use ../<example>/ for an existing example, or an https:// address"
+        for link in links
+        if not link.startswith("https://")
+        and not (re.fullmatch(r"\.\./[a-z0-9-]+/", link) and (sim_dir / link / "README.md").is_file())
+    ]
 
 
 def check_traces(sim_dir: Path) -> list[str]:
@@ -102,7 +128,7 @@ def main() -> int:
     if not sim_dirs:
         print("error: no simulation folders found", file=sys.stderr)
         return 1
-    errors = [e for d in sim_dirs for e in check_folder(d) + check_traces(d)]
+    errors = [e for d in sim_dirs for e in check_folder(d) + check_links(d) + check_traces(d)]
     errors += [f"{p}: must not be tracked" for p in tracked if p.endswith(UNTRACKED_SUFFIXES)]
     errors += check_chapters({d.name for d in sim_dirs})
     for e in errors:

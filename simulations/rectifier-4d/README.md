@@ -1,4 +1,4 @@
-# Rectifier 4D
+# Bridge Rectifier
 
 A bridge rectifier: four diodes give full-wave rectification from a single source, with two diode drops in each path.
 
@@ -16,9 +16,9 @@ The simulation gives a 13.37 V peak, 0.35 V of ripple, and D1 and D2 conducting 
 
 ## How To Run
 
-Open `Rectifier-4D.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots the source voltage V(In1) − V(In2) and V(Out).
+Open `Rectifier-4D.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots the source voltage V(In1) − V(In2) and V(Out).
 
 ## Try This
 
-- Compare Rectifier 2D: the same full-wave ripple, but from a centre-tapped source and with one diode drop instead of two.
-- The regulator examples (Rectifier 4D Regulator and its variants) start from this bridge.
+- Compare the [full-wave rectifier](../rectifier-2d/): the same full-wave ripple, but from a centre-tapped source and with one diode drop instead of two.
+- Five regulators start from this bridge. The [LM317 regulator](../rectifier-4d-regulator/) is the one to try first.

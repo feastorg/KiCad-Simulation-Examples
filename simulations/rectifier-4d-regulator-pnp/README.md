@@ -1,10 +1,10 @@
-# Rectifier 4D Regulator PNP
+# LM317 with PNP Current Boost
 
 The classic LM317 current boost: a PNP transistor takes over most of the load current, while the LM317 still sets the output voltage.
 
 ## Circuit
 
-The front end is Rectifier 4D: V1, a 15 V peak, 50 Hz sine across a four-diode bridge, into C1 = 4700 µF and C2 = 1 µF at /Vin. U2, an LM317 (`LM317-N.LIB`), draws its input current through R3 = 5 Ω from /Vin and regulates Out with R1 = 120 Ω and R2 = 744 Ω. C3 = 10 µF bypasses ADJ. Q1, the default PNP, has its emitter on /Vin, its base on the LM317's input, /Ub, and its collector on Out. Rload1 = 8 Ω loads Out. The transient analysis runs for 100 ms.
+The front end is the [bridge rectifier](../rectifier-4d/): V1, a 15 V peak, 50 Hz sine across a four-diode bridge, into C1 = 4700 µF and C2 = 1 µF at /Vin. U2, an LM317 (`LM317-N.LIB`), draws its input current through R3 = 5 Ω from /Vin and regulates Out with R1 = 120 Ω and R2 = 744 Ω. C3 = 10 µF bypasses ADJ. Q1, the default PNP, has its emitter on /Vin, its base on the LM317's input, /Ub, and its collector on Out. Rload1 = 8 Ω loads Out. The transient analysis runs for 100 ms.
 
 ## What To Look For
 
@@ -16,7 +16,7 @@ The simulation gives 8.96 V on average (8.82 V to 8.98 V), with Q1 carrying 0.93
 
 ## How To Run
 
-Open `Rectifier-4D-Regulator-PNP.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(/Vin), the source voltage V(In1) − V(In2), and V(Out).
+Open `Rectifier-4D-Regulator-PNP.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(/Vin), the source voltage V(In1) − V(In2), and V(Out).
 
 ## Try This
 

@@ -1,10 +1,10 @@
-# Simulation Measurements
+# Measurements
 
 KiCad's Measurements pane turns a plot into a number on every run: here the 10–90 % rise time of an RC charge, RC·ln 9 = 219.7 ms.
 
 ## Circuit
 
-The RC Charge circuit. V1 steps from 0 to 1 V at t = 2 ns and drives R1 = 1 kΩ in series with C1 = 100 µF to ground; Out is the capacitor voltage. The workbook runs `.tran 1m 500m` and holds one measurement:
+This is the [RC charge](../rc-charge/) circuit. V1 steps from 0 to 1 V at t = 2 ns and drives R1 = 1 kΩ in series with C1 = 100 µF to ground; Out is the capacitor voltage. The workbook runs `.tran 1m 500m` and holds one measurement:
 
 ```text
 trig v(out) val=0.1 rise=1 targ v(out) val=0.9 rise=1
@@ -22,7 +22,7 @@ The simulation gives a rise time of 219.72 ms, from 10.54 ms to 230.26 ms.
 
 ## How To Run
 
-Open `Simulation-Measurements.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(In) and V(Out), and the Measurements pane shows the rise time. Type another entry into the pane's empty row, or right-click a signal in the signals list and choose one of the **Measure** items.
+Open `Simulation-Measurements.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(In) and V(Out), and the Measurements pane shows the rise time. Type another entry into the pane's empty row, or right-click a signal in the signals list and choose one of the **Measure** items.
 
 ## Try This
 

@@ -1,4 +1,4 @@
-# Rectifier 6D
+# Three-Phase Bridge Rectifier
 
 A three-phase bridge rectifier: six diodes on three phases recharge the output six times per cycle, giving 24 V with very little ripple.
 
@@ -16,7 +16,7 @@ The simulation gives a peak of 24.33 V and a ripple period of 3.33 ms.
 
 ## How To Run
 
-Open `Rectifier-6D.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots the three phase voltages V(Inx) − V(N) and V(Out).
+Open `Rectifier-6D.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots the three phase voltages V(Inx) − V(N) and V(Out).
 
 ## Try This
 

@@ -1,4 +1,4 @@
-# Rectifier 1D
+# Half-Wave Rectifier
 
 A half-wave rectifier: one diode and a reservoir capacitor turn a 15 V sine into DC with 0.8 V of ripple.
 
@@ -16,9 +16,9 @@ The simulation gives a 14.2 V peak, 0.78 V of ripple and one recharge every 20.0
 
 ## How To Run
 
-Open `Rectifier-1D.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(In) and V(Out).
+Open `Rectifier-1D.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(In) and V(Out).
 
 ## Try This
 
 - Remove C1 and V(Out) becomes the bare half-wave: positive humps with gaps between them.
-- Compare Rectifier 2D: with two diodes and a centre-tapped source the ripple halves.
+- Compare the [full-wave rectifier](../rectifier-2d/): with two diodes and a centre-tapped source the ripple halves.

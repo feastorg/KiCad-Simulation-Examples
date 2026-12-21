@@ -1,4 +1,4 @@
-# Simulation Diode Characteristics
+# Diode Curve
 
 A DC sweep traces a diode's exponential current-voltage curve, showing why a silicon diode "turns on" at around 0.6–0.7 V.
 
@@ -16,7 +16,7 @@ The simulation gives V(/a) = 0.755 V at 1 mA and 12.8 mA at V1 = 2 V.
 
 ## How To Run
 
-Open `Simulation-Diode-characteristics.kicad_sch` in KiCad, click **Simulate**, and run the DC tab. It plots I(D1), V(/a) and V(/a) − V(/k) against V1.
+Open `Simulation-Diode-characteristics.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the DC tab. It plots I(D1), V(/a) and V(/a) − V(/k) against V1.
 
 ## Try This
 

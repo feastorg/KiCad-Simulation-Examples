@@ -1,0 +1,73 @@
+
+// ── KiCad Simulation Examples ────────────────────────────────────────────────
+// scripts/inject_feast_assets.py appends this file to the feast theme's custom styles.
+$sheet-color: #f5f4ef; // KiCad's sheet, the background of every schematic and plot
+
+.site-title {
+  font-size: 1.05rem !important;
+  line-height: 1.3;
+}
+
+.main-content {
+  .schematic,
+  .plot,
+  .screenshot {
+    display: block;
+    margin: 0 auto;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+  }
+
+  // Schematics are cropped to the drawing, so their shapes vary: cap the tall ones.
+  .schematic {
+    width: 100%;
+    max-height: 30rem;
+    object-fit: scale-down;
+    background: $sheet-color;
+  }
+
+  .plot {
+    width: 100%;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.main-content .card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  color: $body-text-color;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $link-color;
+  }
+
+  img {
+    width: 100%;
+    height: 11rem;
+    padding: 0.5rem;
+    object-fit: contain;
+    background: $sheet-color;
+  }
+
+  strong {
+    padding: 0.75rem 0.9rem 0;
+    color: $link-color;
+  }
+
+  span {
+    padding: 0.25rem 0.9rem 0.9rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+}

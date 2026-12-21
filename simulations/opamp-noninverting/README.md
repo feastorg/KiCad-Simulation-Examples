@@ -1,4 +1,4 @@
-# OPamp Noninverting
+# Non-Inverting Amplifier
 
 A non-inverting amplifier with a gain of 10, and the bandwidth that gain costs.
 
@@ -15,9 +15,9 @@ The simulation gives a gain of 9.99 at 1 kHz and a −3 dB point at 39.8 kHz.
 
 ## How To Run
 
-Open `OPamp-noninverting.kicad_sch` in KiCad, click **Simulate**, and run the AC and transient tabs. They plot V(In) and V(Out).
+Open `OPamp-noninverting.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the AC and transient tabs. They plot V(In) and V(Out).
 
 ## Try This
 
-- Set R2 to 0 Ω and remove R1: it becomes OPamp Voltage Follower.
-- Compare OPamp Inverting: a similar gain magnitude, but in phase with the input and with a high input impedance.
+- Set R2 to 0 Ω and remove R1: it becomes the [voltage follower](../opamp-voltage-follower/).
+- Compare the [inverting amplifier](../opamp-inverting/): a similar gain magnitude, but in phase with the input and with a high input impedance.

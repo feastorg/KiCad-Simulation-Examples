@@ -1,4 +1,4 @@
-# RC Bandpass
+# RC Band-Pass Filter
 
 A high-pass stage followed by a low-pass stage, passing 15.9 Hz to 15.9 kHz.
 
@@ -16,7 +16,7 @@ The simulation gives corners at 16.1 Hz and 15.7 kHz, and a gain of 0.989 (−0.
 
 ## How To Run
 
-Open `RC-Bandpass.kicad_sch` in KiCad, click **Simulate**, and run the AC and transient tabs. The AC tab plots the gain of V(In) and V(Out); the transient tab plots both voltages.
+Open `RC-Bandpass.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the AC and transient tabs. The AC tab plots the gain of V(In) and V(Out); the transient tab plots both voltages.
 
 ## Try This
 

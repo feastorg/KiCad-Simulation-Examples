@@ -1,4 +1,4 @@
-# Actuator NPN Switch LED
+# NPN LED Switch
 
 A low-side NPN switch: a 3.3 V logic signal turns an LED on and off, with the transistor driven hard into saturation.
 
@@ -16,10 +16,10 @@ The simulation gives 2.46 mA of base current, 9.86 mA through the LED, and Vce =
 
 ## How To Run
 
-Open `Actuator-NPN-switch-LED.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots I(D1) and I(Q1:b).
+Open `Actuator-NPN-switch-LED.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots I(D1) and I(Q1:b).
 
 ## Try This
 
 - Change Rk1 to set the LED current: 330 Ω gives about (3.3 − 1.71 − 0.05) V / 330 Ω ≈ 4.7 mA, since the LED drops a little less at the lower current.
 - Raise Rb1 until Q1 drops out of saturation: with β = 100, it needs at least about 0.1 mA of base current for 10 mA.
-- Compare Actuator PNP Switch LED, which switches the high side and inverts the logic.
+- Compare the [PNP LED switch](../actuator-pnp-switch-led/), which switches the high side and inverts the logic.

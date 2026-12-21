@@ -1,4 +1,4 @@
-# Simulation DC Operating Point
+# DC Operating Point
 
 The `.op` analysis: one DC solution of every node voltage and branch current, shown on a 12 V divider.
 
@@ -16,7 +16,7 @@ The simulation gives 6.000 V and 60.00 mA.
 
 ## How To Run
 
-Open `Simulation-DC-operating-point.kicad_sch` in KiCad, click **Simulate**, and run the operating point tab. KiCad lists the node voltages and branch currents, and can show them on the schematic itself.
+Open `Simulation-DC-operating-point.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the operating point tab. KiCad lists the node voltages and branch currents, and can show them on the schematic itself.
 
 ## Try This
 

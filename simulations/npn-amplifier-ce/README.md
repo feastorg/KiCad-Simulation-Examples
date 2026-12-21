@@ -1,4 +1,4 @@
-# NPN Amplifier CE
+# Common-Emitter NPN Amplifier
 
 A common-emitter amplifier with voltage-divider bias and emitter degeneration, amplifying a 100 mV signal by about 9.
 
@@ -16,7 +16,7 @@ The simulation gives a 6.95 V collector bias and 1.80 V peak-to-peak at Out, a g
 
 ## How To Run
 
-Open `NPN-Amplifier-CE.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(/Out) and V(Vsig).
+Open `NPN-Amplifier-CE.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(/Out) and V(Vsig).
 
 ## Try This
 

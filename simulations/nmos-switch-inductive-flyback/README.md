@@ -1,4 +1,4 @@
-# NMOS Switch Inductive Flyback
+# NMOS Switch with Flyback Diode
 
 A low-side MOSFET switch driving an inductive load: the current ramps to 100 mA with time constant L/R = 83.3 µs, and at turn-off a flyback diode clamps the drain at 12.8 V.
 
@@ -18,10 +18,10 @@ The simulation gives 99.75 mA (Ion = 100 mA) just before turn-off and a 12.80 V 
 
 ## How To Run
 
-Open `NMOS-Switch-Inductive-Flyback.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(/Drain), V(/Gate) and I(L1).
+Open `NMOS-Switch-Inductive-Flyback.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(/Drain), V(/Gate) and I(L1).
 
 ## Try This
 
 - Delete D1. Nothing carries the inductor current at turn-off, and the simulation drives Drain to about 1670 V. That figure is not physical: the default VDMOS has no breakdown, while a real MOSFET would avalanche at its rated drain voltage, or fail. This is what the flyback diode is for.
 - Halve R1 to 60 Ω: Ion doubles to 200 mA and τ doubles to 167 µs, so the 500 µs pulse is only three time constants and the current reaches 200 mA × (1 − e^−3) = 190 mA. The clamp rises only slightly, since Vf grows with the log of the current: Vdd + Vf = 12.79 V by the diode formula, and the simulation peaks at 12.82 V.
-- Compare RL Voltage Current, the same L/R pair driven by a sine.
+- Compare [RL phase shift](../rl-voltage-current/), the same L/R pair driven by a sine.

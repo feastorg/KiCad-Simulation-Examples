@@ -1,4 +1,4 @@
-# RC Voltage Current
+# RC Phase Shift
 
 An RC network driven by a sine at its corner frequency, where the resistor and capacitor share the input equally and the capacitor voltage lags by 45°.
 
@@ -16,7 +16,7 @@ The simulation gives 0.707 V and a lag of 0.785 ms.
 
 ## How To Run
 
-Open `RC-Voltage-Current.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(In), V(Out) and V(In) − V(Out).
+Open `RC-Voltage-Current.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(In), V(Out) and V(In) − V(Out).
 
 ## Try This
 

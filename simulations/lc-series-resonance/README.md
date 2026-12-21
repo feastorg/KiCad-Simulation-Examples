@@ -1,4 +1,4 @@
-# LC Series Resonance
+# Series LC Resonance
 
 A series LC circuit passes everything at its resonant frequency, 159 kHz, where the inductor and capacitor cancel. With a Q of 0.1, the peak is very broad.
 
@@ -16,9 +16,9 @@ The simulation gives a gain of 1.000 and 100.0 mA at f0, and −3 dB points at 1
 
 ## How To Run
 
-Open `LC-Series-resonance.kicad_sch` in KiCad, click **Simulate**, and run the AC tab. It plots the gain of V(Out) and of I(R1).
+Open `LC-Series-resonance.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the AC tab. It plots the gain of V(Out) and of I(R1).
 
 ## Try This
 
 - Change R1 to 0.1 Ω: Q rises to 10, and the curve becomes a sharp peak about 16 kHz wide at 159 kHz.
-- Compare LC Parallel Resonance: the same parts arranged as a tank block the signal at f0 instead of passing it.
+- Compare [parallel LC resonance](../lc-parallel-resonance/): the same parts arranged as a tank block the signal at f0 instead of passing it.

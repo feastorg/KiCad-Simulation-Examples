@@ -1,71 +1,84 @@
 ---
 layout: default
-title: Contributing a Simulation
-parent: KiCad Simulation Examples
+title: Contributing an Example
 nav_order: 100
 ---
 
-Thanks for helping expand the KiCad Simulation Examples library. This site is built directly
-from the contents of each simulation folder, so a clean structure and a clear README are the
-most important parts of a good contribution.
+# Contributing an Example
 
-## Required Files
+A good example shows one idea, on the smallest circuit that shows it, and says beforehand
+what the simulation will give. Open an
+[issue](https://github.com/feastorg/KiCad-Simulation-Examples/issues) before you build one, so
+we can agree on what it should teach.
+{: .fs-5 .fw-300 }
 
-Each simulation must live under `simulations/<name>/` and include:
+## The folder
 
-- One `*.kicad_sch` schematic and its `*.kicad_pro` project file
-- The `*.wbk` simulator workbook, which holds the analysis commands and plotted traces
-- `README.md` with a single H1 title and a short first paragraph
-- Any required SPICE models (`.lib`, `.spice`, etc.) stored alongside the schematic
+Each example is a folder under `simulations/`, named in lowercase with hyphens, such as
+`rc-lowpass`. It holds:
 
-Do not commit the `*.kicad_prl` file: it holds your local KiCad window state.
+| File | What it is |
+|---|---|
+| `*.kicad_sch`, `*.kicad_pro` | The schematic and its project, saved in KiCad 10 |
+| `*.wbk` | The simulator workbook: one tab per analysis, with its traces |
+| `README.md` | The text of the example's page |
+| `expect.toml` | The figures the checks hold the simulation to |
+| `*.lib` and other models | Any SPICE models the circuit uses, named by a relative path |
 
-Add the folder's name to one chapter in `simulations/chapters.toml`, in the place a reader
-should meet it. The site is built in that order. Run `just check` to confirm the folder
-layout and that every example is in exactly one chapter.
+Leave out the `*.kicad_prl` file, which only holds your window layout. Then add the folder's
+name to one chapter in `simulations/chapters.toml`, at the point where a reader should meet it.
 
-## README Template
+## The README
 
-Use this as a starting point for each simulation README. The RC examples, such as
-`simulations/rc-charge/README.md`, follow it.
+The site builds the example's page from this file, and adds the schematic, the plots and the
+download links. Copy the outline below and keep its headings, since the plots go in just
+before *How To Run*. [RC Charge]({{ site.baseurl }}/simulations/rc-charge/) is a short example
+to follow.
 
 ```markdown
-# Title of Simulation
+# Title
 
-One sentence: what the circuit shows, with its key figure.
+One sentence: what the circuit shows, with its key figure. The chapter page repeats it, so
+it must be on one line and can't contain a link.
 
 ## Circuit
 
-The source, the parts with their values, which node is Out, and what each analysis in
-the workbook runs.
+The source, the parts and their values, which node is Out, and what each tab runs.
 
 ## What To Look For
 
-Each figure the simulation should show, with the formula and the values that give it.
-End with the numbers the simulation actually gives.
+Each figure the simulation should show, with the formula and the values behind it.
+End with the numbers the simulation gives.
 
 ## How To Run
 
-Open `<schematic>.kicad_sch` in KiCad, click **Simulate**, and run the configured tabs.
-Say which traces each tab plots.
+Open `<name>.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the <type> tab.
+Say what each tab plots.
 
 ## Try This
 
-A change to make and what it does, worked out from the same formulas.
+A change to make, and what it should do by the same formulas.
 ```
 
-The key single-number figures in What To Look For also go in the example's
-`expect.toml`, which CI checks on every pull request. Every figure `expect.toml` checks
-should appear in the README, so a reader can see what is being held to. See
-`CONTRIBUTING.md` in the repository for its format.
+Work the numbers out from the schematic first, then compare. If the two disagree, say why, or
+fix the circuit. Link another example as `[RC charge](../rc-charge/)`, which works on GitHub
+and on the site. Leave images out: the page already gets the schematic and the plots.
 
-## Naming
+## The checks
 
-- Use lowercase kebab-case for folder names (for example: `rc-lowpass`).
-- Keep names short but descriptive.
+Put each key figure in `expect.toml`, with a tolerance, and state every figure you put there in
+the README too. This is the low-pass filter's:
 
-## Assets
+```toml
+# R1 = 10 Ω, C1 = 1 µF: fc = 1 / (2π · 10 · 1e-6) = 15.92 kHz.
+# The AC source has amplitude 1, so V(Out) in dB is the gain.
+[[measure]]
+name = "fc"
+analysis = "ac"
+meas = "when vdb(out)=-3"
+expect = 15.92e3
+rtol = 0.02
+```
 
-CI renders the schematic and simulates the workbook's analyses, and the site shows both
-under each example's README. Add other images only when they show something those don't,
-with relative paths under the same simulation directory.
+Then run `just check` and `just test`. [CONTRIBUTING.md](https://github.com/feastorg/KiCad-Simulation-Examples/blob/main/CONTRIBUTING.md)
+in the repository lists the tools they need and the rules for workbooks and measurements.

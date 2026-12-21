@@ -18,7 +18,7 @@ The simulation gives the same Iout at 5, 10 and 15 V to five significant figures
 
 ## How To Run
 
-Open `NPN-Current-Mirror.kicad_sch` in KiCad, click **Simulate**, and run the DC tab. It plots I(Q2:c), the output current, against V2.
+Open `NPN-Current-Mirror.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the DC tab. It plots I(Q2:c), the output current, against V2.
 
 ## Try This
 

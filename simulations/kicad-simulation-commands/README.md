@@ -1,4 +1,4 @@
-# KiCad Simulation Commands
+# Simulation Command Cheat Sheet
 
 A cheat sheet: the same sources written the KiCad way and the PSPICE/LTspice way, the four main analysis commands, and an annotated key to their fields.
 
@@ -23,7 +23,7 @@ The right-hand panel spells out what each field of `sin(...)`, `pulse(...)`, `.d
 
 ## How To Run
 
-Open `KiCad-Simulation-commands.kicad_sch` in KiCad. Delete the `;` in front of one directive, for example `;.tran .1m 100m`, then click **Simulate** and run it. Probe the Out net of the row that directive belongs to. Put the `;` back before trying the next one.
+Open `KiCad-Simulation-commands.kicad_sch` in KiCad. Delete the `;` in front of one directive, for example `;.tran .1m 100m`, then choose **Inspect > Simulator** and run it. Probe the Out net of the row that directive belongs to. Put the `;` back before trying the next one.
 
 ## Try This
 

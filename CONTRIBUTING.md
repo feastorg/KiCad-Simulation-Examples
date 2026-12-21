@@ -6,19 +6,24 @@ circuit does, open an issue first so we can agree on what it should teach.
 ## Working on it
 
 ```sh
-just check   # shellcheck, compile and test the scripts, check the simulation folder layout
-just test    # check each expect.toml, then simulate and plot every example (needs kicad-cli, ngspice)
+just check   # lint and test the scripts, check the example folders and their links
+just test    # check each expect.toml, then simulate and plot every example
 just gui     # run every workbook tab in KiCad's simulator window, on a virtual display
-just docs    # build the site artifacts under docs/ (needs KiCad, ngspice, rsvg-convert, Pillow)
+just docs    # build the site's generated pages and images under docs/
 ```
+
+`check` needs shellcheck. `test` needs `kicad-cli`, ngspice and matplotlib, and `docs` needs
+rsvg-convert and Pillow as well. `gui` needs KiCad, ngspice, Xvfb, xdotool and ImageMagick.
 
 Run `just check && just test` before every commit. The examples target KiCad 10; open
 and save them in KiCad 10.
 
 How to lay out an example and what its README needs is on the site:
-[Contributing a Simulation](docs/contributing.md).
+[Contributing an Example](https://feastorg.github.io/KiCad-Simulation-Examples/contributing/).
 
 ## Rules
+
+### Examples
 
 - Do not commit `.kicad_prl` files. They hold your local window state, KiCad rewrites
   them on every open, and they are gitignored.
@@ -28,6 +33,15 @@ How to lay out an example and what its README needs is on the site:
   ```sh
   kicad-cli sch export netlist --format spice -o before.cir <example>.kicad_sch
   ```
+
+- A README's first paragraph is one line with no links, since other pages repeat it, and its
+  headings include `## How To Run`, which the plots go before.
+- Link another example as `[RC charge](../rc-charge/)`, and anything else by its `https://`
+  address. `just check` refuses other links, and images, which the site does not copy.
+- SPICE models sit next to the schematic that uses them and are referenced by a path
+  relative to the project.
+
+### Expected results
 
 - A README states numbers worked out from the schematic, such as the cutoff, gain or
   ripple, and the formula behind them. The example's `expect.toml` checks the key ones,
@@ -42,6 +56,9 @@ How to lay out an example and what its README needs is on the site:
 - A measure may also set `alter`, such as `alter = "@R1=2000"`, to run with a part's
   value changed. The check sends `alter @R1=2000` before that measure's run, the command
   KiCad's tuner sends for each step of a Multi Run, and fails if ngspice refuses it.
+
+### Workbooks
+
 - A workbook tab holds one analysis command. Besides it, only the settings lines KiCad
   writes itself (`.kicad adjustpaths`, `.kicad esavenone`, `.save all`, `.probe alli`,
   `.probe allp`) may appear: KiCad 10 joins any other entry onto the analysis line
@@ -65,10 +82,12 @@ How to lay out an example and what its README needs is on the site:
   run worked. Give each trace in a tab its own color, or the tab fails. If one curve
   exactly covers another, add the covered trace to `HIDDEN` in `scripts/gui_check.py`. CI
   runs this and uploads a screenshot of every tab.
-- SPICE models sit next to the schematic that uses them and are referenced by a path
-  relative to the project.
-- `docs/index.md`, `docs/simulations/`, `docs/assets/simulations/` and
-  `docs/assets/downloads/` are generated. Change the scripts in `scripts/` instead.
+
+### The site
+
+- `docs/index.md`, `docs/chapters/`, `docs/simulations/`, `docs/assets/simulations/` and
+  `docs/assets/downloads/` are generated and not committed. Change the example's README,
+  `simulations/chapters.toml` or the scripts instead.
 
 ## Pull requests
 

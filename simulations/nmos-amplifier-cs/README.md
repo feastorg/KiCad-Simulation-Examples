@@ -1,6 +1,6 @@
-# NMOS Amplifier CS
+# Common-Source NMOS Amplifier
 
-A common-source MOSFET amplifier with voltage-divider bias, the MOSFET counterpart of NPN Amplifier CE, with a gain of about 16.
+A common-source MOSFET amplifier with voltage-divider bias, the MOSFET counterpart of the common-emitter NPN amplifier, with a gain of about 16.
 
 ## Circuit
 
@@ -16,9 +16,9 @@ The simulation gives a 5.32 V drain bias and 3.16 V peak-to-peak at Out from 200
 
 ## How To Run
 
-Open `NMOS-Amplifier-CS.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(/Out) and V(Vsig).
+Open `NMOS-Amplifier-CS.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(/Out) and V(Vsig).
 
 ## Try This
 
-- Compare NPN Amplifier CE: the same structure, but there the base current loads the bias divider, and here nothing does.
+- Compare the [common-emitter NPN amplifier](../npn-amplifier-ce/): the same structure, but there the base current loads the bias divider, and here nothing does.
 - Swap in a real MOSFET model, such as a 2N7002, and the bias point moves with its threshold voltage. Re-check that the drain stays well above the gate.

@@ -1,4 +1,4 @@
-# OPamp Open Loop
+# Op-Amp Open-Loop Response
 
 The op-amp model with no feedback, showing its own frequency response: 86 dB of gain, a pole at 20 Hz, and unity gain at 400 kHz.
 
@@ -16,9 +16,9 @@ The simulation gives 19,967 at 1 Hz, the pole at 20.0 Hz, and unity gain at 400 
 
 ## How To Run
 
-Open `OPamp-open-loop.kicad_sch` in KiCad, click **Simulate**, and run the AC tab. It plots the gain of V(Out).
+Open `OPamp-open-loop.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the AC tab. It plots the gain of V(Out).
 
 ## Try This
 
 - Delete `VOFF=0` from U1's parameters and rerun: the gain collapses to about 0.026, because the output is pinned at a rail.
-- Change POLE or GAIN in U1's parameters and watch the gain-bandwidth move. Then rerun OPamp Noninverting with the same values.
+- Change POLE or GAIN in U1's parameters and watch the gain-bandwidth move. Then rerun the [non-inverting amplifier](../opamp-noninverting/) with the same values.

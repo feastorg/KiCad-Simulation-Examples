@@ -1,6 +1,7 @@
 title: KiCad Simulation Examples
 description: >
-  A collection of simulation-ready KiCad schematics used for teaching and reference.
+  Circuits to open, run and change in KiCad's built-in SPICE simulator, each with the
+  expected result worked out by hand.
 baseurl: "/KiCad-Simulation-Examples"
 url: "https://feastorg.github.io"
 
@@ -8,8 +9,8 @@ remote_theme: just-the-docs/just-the-docs@v0.12.0 # the version feastorg.github.
 color_scheme: feast # apply FEAST theme assets
 
 aux_links:
-  "← Return to feastorg":
-    - "//feastorg.github.io"
+  "KiCad-Simulation-Examples on GitHub":
+    - "https://github.com/feastorg/KiCad-Simulation-Examples"
 aux_links_new_tab: false
 
 plugins:
@@ -31,7 +32,6 @@ kramdown:
 permalink: /:path/
 
 exclude:
-  - TODO.md
   - README.md
 
 # automatically apply layout: page to all docs/*.md

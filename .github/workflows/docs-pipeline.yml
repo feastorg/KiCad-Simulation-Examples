@@ -38,7 +38,7 @@ jobs:
       - name: Install tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ngspice librsvg2-bin python3-pil
+          apt-get install -y --no-install-recommends ngspice librsvg2-bin python3-matplotlib python3-pil
 
       - name: Render schematics
         run: bash scripts/build_docs.sh

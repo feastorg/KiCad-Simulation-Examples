@@ -1,10 +1,10 @@
-# Simulation Noise RC
+# RC Thermal Noise
 
 A noise analysis finds the thermal noise a circuit makes: at the output of an RC low-pass it totals √(kT/C) = 64.4 nV rms, whatever the resistor.
 
 ## Circuit
 
-The circuit of RC Lowpass: V1 drives R1 = 10 Ω in series with C1 = 1 µF to ground, and Out is the capacitor voltage. The workbook runs `.noise v(Out) V1 dec 20 1 10Meg`: the noise at Out from 1 Hz to 10 MHz, 20 points per decade. V1 is ideal and adds no noise; the analysis names it as the input for the input-referred noise.
+This is the [RC low-pass filter](../rc-lowpass/): V1 drives R1 = 10 Ω in series with C1 = 1 µF to ground, and Out is the capacitor voltage. The workbook runs `.noise v(Out) V1 dec 20 1 10Meg`: the noise at Out from 1 Hz to 10 MHz, 20 points per decade. V1 is ideal and adds no noise; the analysis names it as the input for the input-referred noise.
 
 ## What To Look For
 
@@ -17,7 +17,7 @@ The simulation gives a total of 64.3 nV rms, and 0.4071 nV/√Hz at 1 Hz.
 
 ## How To Run
 
-Open `Simulation-Noise-RC.kicad_sch` in KiCad, click **Simulate**, and run the NOISE tab. It plots onoise_spectrum, the noise density at Out in V/√Hz. When the run ends, the console lists the totals, onoise_total and inoise_total.
+Open `Simulation-Noise-RC.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the noise tab. It plots onoise_spectrum, the noise density at Out in V/√Hz. When the run ends, the console lists the totals, onoise_total and inoise_total.
 
 ## Try This
 

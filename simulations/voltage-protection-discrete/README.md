@@ -1,4 +1,4 @@
-# Voltage Protection Discrete
+# Polarity and Overvoltage Protection
 
 Four ways to protect a load from a supply connected backwards or set too high, built from diodes, MOSFETs and transistors.
 
@@ -23,7 +23,7 @@ The simulation gives peaks of 11.15 V, 11.98 V, 5.91 V and 5.90 V, 0 V on the ne
 
 ## How To Run
 
-Open `Voltage-protection-discrete.kicad_sch` in KiCad, click **Simulate**, and run the transient tab. It plots V(Vdc) and V(Out4). Add V(Out1) to V(Out3) to compare all four.
+Open `Voltage-protection-discrete.kicad_sch` in KiCad, choose **Inspect > Simulator**, and run the transient tab. It plots V(Vdc) and V(Out4). Add V(Out1) to V(Out3) to compare all four.
 
 ## Try This
 

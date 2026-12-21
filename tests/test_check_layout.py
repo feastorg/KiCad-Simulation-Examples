@@ -15,6 +15,48 @@ check_layout = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check_layout)
 
 
+class CheckLinks(unittest.TestCase):
+    def errors(self, link):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("one", "two"):
+                (Path(tmp) / name).mkdir()
+                (Path(tmp) / name / "README.md").write_text(f"# {name}\n\nSee [two]({link}).\n", encoding="utf-8")
+            return check_layout.check_links(Path(tmp) / "one")
+
+    def test_only_existing_examples_can_be_linked(self):
+        self.assertEqual(self.errors("../two/"), [])
+        self.assertEqual(self.errors("https://ngspice.sourceforge.io/"), [])
+        for link in ("../three/", "../two", "two.md"):
+            self.assertEqual(
+                self.errors(link),
+                [f"one: README.md links {link}: use ../<example>/ for an existing example, or an https:// address"],
+            )
+
+
+class CheckReadme(unittest.TestCase):
+    GOOD = "# RC Charge\n\nA step.\n\n## Circuit\n\nV1.\n\n## How To Run\n\nOpen it.\n"
+
+    def test_what_the_page_generator_needs(self):
+        self.assertEqual(check_layout.check_readme(self.GOOD), [])
+        for good, bad in (
+            ("# RC", "RC"),
+            ("A step.", "A step,\nwrapped."),
+            ("A step.", "A [step](../two/)."),
+            ("## How To Run", "## Running It"),
+        ):
+            self.assertEqual(len(check_layout.check_readme(self.GOOD.replace(good, bad))), 1, bad)
+
+
+class Main(unittest.TestCase):
+    def test_every_check_reaches_the_exit_status(self):
+        for name in ("check_folder", "check_links", "check_traces", "check_chapters"):
+            with (
+                mock.patch.object(check_layout, name, return_value=["broken"]),
+                contextlib.redirect_stderr(io.StringIO()),
+            ):
+                self.assertEqual(check_layout.main(), 1, name)
+
+
 class CheckTraces(unittest.TestCase):
     def errors(self, signal, analysis="TRAN", settings=(), directive="", user=()):
         """Check an example with one trace; directive is the text item on its sheet."""
