@@ -18,13 +18,18 @@ jobs:
       - name: Install tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends just ngspice python3-matplotlib shellcheck git
+          apt-get install -y --no-install-recommends just ngspice shellcheck git
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
 
       - name: Versions
         run: |
           kicad-cli version
           ngspice --version | head -n 2
-          python3 --version
+          uv --version
+          uv run --locked python -c "import sys, matplotlib; print('Python', sys.version.split()[0], 'matplotlib', matplotlib.__version__)"
 
       - name: Check
         run: |

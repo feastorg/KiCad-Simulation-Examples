@@ -12,8 +12,10 @@ just gui     # run every workbook tab in KiCad's simulator window, on a virtual 
 just docs    # build the site's generated pages and images under docs/
 ```
 
-`check` needs shellcheck. `test` needs `kicad-cli`, ngspice and matplotlib, and `docs` needs
-rsvg-convert and Pillow as well. `gui` needs KiCad, ngspice, Xvfb, xdotool and ImageMagick.
+The recipes need [uv](https://docs.astral.sh/uv/), which installs the Python packages locked in
+`uv.lock` into `.venv` the first time you run one. `check` also needs shellcheck. `test` needs
+`kicad-cli` and ngspice, and `docs` needs rsvg-convert as well. `gui` needs KiCad, ngspice, Xvfb,
+xdotool and ImageMagick, but not uv.
 
 Run `just check && just test` before every commit. The examples target KiCad 10; open
 and save them in KiCad 10.

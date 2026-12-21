@@ -1,5 +1,6 @@
 _site
 __pycache__/
+.venv/
 build/
 
 # KiCad user-local state and backups

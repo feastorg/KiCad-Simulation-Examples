@@ -24,6 +24,10 @@ import tempfile
 import tomllib
 from pathlib import Path
 
+import matplotlib
+from matplotlib.figure import Figure
+from matplotlib.ticker import EngFormatter
+
 ROOT = Path(__file__).resolve().parents[1]
 SIM_ROOT = ROOT / "simulations"
 PAPER, GRID = "#f5f4ef", "#d8d6cd"  # a plot's background, KiCad's sheet color, and its grid lines
@@ -220,11 +224,6 @@ def split_sweeps(xs: list[float], ys: list[float]) -> tuple[list[float], list[fl
 
 def draw(data: Path, traces: list[tuple[str, str, str]], command: str, svg: Path) -> None:
     """Plot an ngspice wrdata file, which holds an x and a y column per trace."""
-    # Imported here so that checking results needs no plotting library.
-    import matplotlib
-    from matplotlib.figure import Figure
-    from matplotlib.ticker import EngFormatter
-
     rows = [[float(v) for v in line.split()] for line in data.read_text(encoding="utf-8").splitlines()]
     columns = [list(c) for c in zip(*rows)]
     if len(columns) != 2 * len(traces):
