@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -36,6 +37,8 @@ HOTKEYS = {
 MIN_PIXELS = 30
 # Traces drawn exactly under a later one with the same values, by example and tab number.
 HIDDEN = {("opamp-adding", 2): {"V(In1) (gain)"}}  # both inputs are 0 dB
+
+XVFB_START = threading.Lock()
 
 
 class Failure(Exception):
@@ -72,7 +75,9 @@ class Display:
 
     def start(self, sch: Path) -> None:
         # Not -displayfd: it ignores lock files, and can take over a display already in use.
-        number = next((n for n in range(100, 1000) if self.start_xvfb(n)), None)
+        # One at a time: Xvfbs competing for a display can wait for seconds before they give up.
+        with XVFB_START:
+            number = next((n for n in range(100, 1000) if self.start_xvfb(n)), None)
         if number is None:
             raise Failure("no free display from :100 to :999")
         self.env["DISPLAY"] = f":{number}"
