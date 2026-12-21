@@ -32,10 +32,21 @@ class PlotTraces(unittest.TestCase):
             (example / "fixture.wbk").write_text(json.dumps({"tabs": [tab]}), encoding="utf-8")
             (example / "fixture.kicad_pro").write_text(json.dumps({"schematic": {}}), encoding="utf-8")
             out = Path(tmp) / "plots"
+            self.written, self.drawn = {}, {}  # per data file: what ngspice is told to write, what is drawn from it
+
+            def ngspice(args, cwd=None, **kwargs):
+                deck = (Path(cwd) / "deck.cir").read_text(encoding="utf-8")
+                self.written.update((n, e.split()) for n, e in re.findall(r"^wrdata (\S+) (.+)$", deck, re.MULTILINE))
+                return fake_ngspice(args, cwd, **kwargs)
+
+            def draw(data, traces, command, svg):
+                self.drawn[data.name] = traces
+                svg.write_text("")
+
             with (
                 mock.patch.object(simulate, "export_netlist", return_value="* netlist"),
-                mock.patch.object(simulate.subprocess, "run", side_effect=fake_ngspice),
-                mock.patch.object(simulate, "draw", side_effect=lambda data, traces, command, svg: svg.write_text("")),
+                mock.patch.object(simulate.subprocess, "run", side_effect=ngspice),
+                mock.patch.object(simulate, "draw", side_effect=draw),
             ):
                 errors = simulate.plot(example, out)
             return errors, sorted(p.relative_to(out) for p in out.rglob("*.svg"))
@@ -55,6 +66,11 @@ class PlotTraces(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(written, [Path("fixture/tran-current.svg"), Path("fixture/tran.svg")])
 
+    def test_each_trace_is_drawn_from_its_own_columns(self):
+        self.plot(["V(In)", "V(/out)", "I(R1)", "V(a)-V(b)"])
+        self.assertEqual([t[0] for t in self.drawn["tran.txt"]], ["V(In)", "V(/out)", "V(a)-V(b)"])
+        self.assertEqual({n: [t[2] for t in traces] for n, traces in self.drawn.items()}, self.written)
+
     def test_axes_name_what_the_analysis_sweeps(self):
         self.assertEqual(simulate.x_axis(".tran 1u 1m"), ("Time", "s"))
         self.assertEqual(simulate.x_axis(".noise v(Out) V1 dec 20 1 10Meg"), ("Frequency", "Hz"))
@@ -68,8 +84,13 @@ class PlotTraces(unittest.TestCase):
         xs, ys = simulate.split_sweeps([0, 1, 2, 0, 1, 2], [0, 5, 5, 0, 9, 9])
         self.assertEqual([x for x in xs if x == x], [0, 1, 2, 0, 1, 2])
         self.assertTrue(xs[3] != xs[3] and ys[3] != ys[3])
-        for whole in ([0, 1, 2], [2, 1, 0]):
+        for whole in ([0, 1, 2], [2, 1, 0], [3, 3, 3]):
             self.assertEqual(simulate.split_sweeps(whole, [5, 6, 7]), (whole, [5, 6, 7]))
+        self.assertEqual(simulate.split_sweeps([1], [2]), ([1], [2]))
+
+    def test_nested_sweep_that_starts_with_a_repeated_point_is_split_once(self):
+        xs, _ = simulate.split_sweeps([0, 0, 1, 0, 0, 1], [5] * 6)
+        self.assertEqual([i for i, x in enumerate(xs) if x != x], [3])
 
 
 @unittest.skipUnless(importlib.util.find_spec("matplotlib"), "matplotlib is not installed")

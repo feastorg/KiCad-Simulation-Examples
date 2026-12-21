@@ -4,12 +4,14 @@ import contextlib
 import importlib.util
 import io
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))  # check_layout imports its neighbour generate_sim_pages
 spec = importlib.util.spec_from_file_location("check_layout", ROOT / "scripts" / "check_layout.py")
 check_layout = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check_layout)
@@ -40,6 +42,8 @@ class CheckReadme(unittest.TestCase):
         self.assertEqual(check_layout.check_readme(self.GOOD), [])
         for good, bad in (
             ("# RC", "RC"),
+            ("# RC Charge", "# "),
+            ("A step.\n\n", ""),
             ("A step.", "A step,\nwrapped."),
             ("A step.", "A [step](../two/)."),
             ("## How To Run", "## Running It"),
@@ -47,14 +51,38 @@ class CheckReadme(unittest.TestCase):
             self.assertEqual(len(check_layout.check_readme(self.GOOD.replace(good, bad))), 1, bad)
 
 
+class CheckTitles(unittest.TestCase):
+    def test_a_title_may_be_used_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folders = [Path(tmp) / name for name in ("one", "two", "three")]
+            for folder, title in zip(folders, ("Integrator", "Integrator", "Op-Amps")):
+                folder.mkdir()
+                (folder / "README.md").write_text(f"# {title}\n", encoding="utf-8")
+            self.assertEqual(
+                check_layout.check_titles(folders, {"Op-Amps"}),
+                [
+                    "two: README.md title 'Integrator' is already used by one",
+                    "three: README.md title 'Op-Amps' is already used by another page of the site",
+                ],
+            )
+
+
 class Main(unittest.TestCase):
     def test_every_check_reaches_the_exit_status(self):
-        for name in ("check_folder", "check_links", "check_traces", "check_chapters"):
+        for name in ("check_folder", "check_links", "check_traces", "check_titles", "check_chapters"):
             with (
                 mock.patch.object(check_layout, name, return_value=["broken"]),
                 contextlib.redirect_stderr(io.StringIO()),
             ):
                 self.assertEqual(check_layout.main(), 1, name)
+
+    def test_chapters_and_the_other_pages_have_their_titles_taken(self):
+        with (
+            mock.patch.object(check_layout, "check_titles", return_value=[]) as check_titles,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(check_layout.main(), 0)
+        self.assertLessEqual({"Op-Amps", "Getting Started"}, check_titles.call_args.args[1])
 
 
 class CheckTraces(unittest.TestCase):
