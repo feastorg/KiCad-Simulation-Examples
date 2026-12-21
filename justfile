@@ -18,6 +18,10 @@ test:
     python3 scripts/simulate.py
     python3 scripts/simulate.py --plots build/plots
 
+# Run every workbook tab in KiCad's simulator window on a virtual display, with screenshots in build/gui (needs KiCad, ngspice, Xvfb, xdotool, ImageMagick)
+gui:
+    python3 scripts/gui_check.py build/gui
+
 # Build the docs site artifacts under docs/ (needs KiCad, ngspice, rsvg-convert and Pillow)
 docs:
     bash scripts/build_docs.sh
