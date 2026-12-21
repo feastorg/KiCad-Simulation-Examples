@@ -6,7 +6,7 @@ A PMOS switch, a freewheeling diode and an LC filter step 12 V down to 5.197 V a
 
 V1 = 12 V feeds In. Q1, a P-channel VDMOS (`vto=-2 kp=5 rd=20m rs=10m`), connects In to SW. V2 drives Gate with a 100 kHz pulse from 12 V down to 2 V: low for 4.5 µs of each 10 µs period, with 10 ns edges. Q1 conducts while Gate is low, since its source sits at 12 V. D1 (`is=1e-6 rs=10m`) runs from ground to SW and carries the inductor current while Q1 is off. L1 = 100 µH runs from SW to Out, where C1 = 10 µF and the load R1 = 5 Ω sit to ground. There is no feedback: the duty cycle is fixed, so this is the power stage of a buck regulator with the controller left out.
 
-The transient analysis runs `.tran 100n 2m`. A directive on the sheet sets `.options reltol=1e-4 method=gear`, for the reasons under How To Run.
+The transient analysis runs `.tran 100n 2m`. A text item on the sheet holds two directives, `.options reltol=1e-4 method=gear` and `.save I(L1)`, for the reasons under How To Run.
 
 ## What To Look For
 
@@ -28,7 +28,7 @@ Open `Buck-Converter-Open-Loop.kicad_sch` in KiCad, click **Simulate**, and run 
 The run takes about 0.3 s in ngspice 44.2. Two settings keep it honest:
 
 - `method=gear`: with ngspice's default trapezoidal integration, the current in D1 swings from one time step to the next instead of following L1, which carries it (0.585 A in D1 against 1.054 A in L1 at 1.807 ms). With Gear integration the two agree to 1 µA. `reltol=1e-4` tightens the time steps: the two ripple windows agree to 0.01 %, against 0.12 % at the default.
-- Save all currents and Save all power dissipations stay off in the analysis settings. Either one puts a 0 V source in series with every pin, and with them ngspice stops at 85 µs with "timestep too small". I(L1) is saved without them.
+- Save all currents and Save all power dissipations stay off in the analysis settings. Either one puts a 0 V source in series with every pin, and ngspice then stops early with "timestep too small", at 85 µs with the currents on. ngspice saves I(L1) without them, but KiCad lists a current only when Save all currents is on or a `.save` directive on the sheet names it. The `.save I(L1)` directive is what puts it in the signals list and on the plot.
 
 ## Try This
 

@@ -43,6 +43,10 @@
       ]
     }
   ],
-  "user_defined_signals": [],
+  "user_defined_signals": [
+    "V(In1)-V(N)",
+    "V(In2)-V(N)",
+    "V(In3)-V(N)"
+  ],
   "version": 6
 }

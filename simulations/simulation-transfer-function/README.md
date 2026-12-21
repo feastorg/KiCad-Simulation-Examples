@@ -18,7 +18,19 @@ The simulation gives a gain of −4.69866, an input impedance of 10,002.35 Ω an
 
 ## How To Run
 
-Open `Simulation-Transfer-Function.kicad_sch` in KiCad, click **Simulate**, and run the TF tab. KiCad's analysis dialog has no transfer-function type, so the tab is a Custom one holding `.tf v(Out) V1`. It draws no plot, and points to the console for the results.
+Open `Simulation-Transfer-Function.kicad_sch` in KiCad, click **Simulate**, and run the TF tab. KiCad's analysis dialog has no transfer-function type, so the tab is a Custom one holding `.tf v(Out) V1`. It draws no plot and points to the console, but KiCad 10.0.8 does not print the three results there. To see them, run the same analysis in ngspice. Export the netlist and open it:
+
+```sh
+kicad-cli sch export netlist --format spice -o transfer-function.cir Simulation-Transfer-Function.kicad_sch
+ngspice transfer-function.cir
+```
+
+Then, at the ngspice prompt:
+
+```text
+tf v(Out) V1
+print all
+```
 
 ## Try This
 

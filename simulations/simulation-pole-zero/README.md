@@ -18,7 +18,21 @@ The simulation gives the filter's poles at −4528 ± j4977 rad/s.
 
 ## How To Run
 
-Open `Simulation-Pole-Zero.kicad_sch` in KiCad, click **Simulate**, and run the PZ tab. There is no plot: when the run ends, the console lists pole(1) to pole(3). ngspice also warns "Pole-zero iteration limit reached"; the poles it lists still agree, to the six digits printed, with a hand solution of this circuit, op-amp model included.
+Open `Simulation-Pole-Zero.kicad_sch` in KiCad, click **Simulate**, and run the PZ tab. There is no plot, and KiCad 10.0.8 shows no poles either: its console prints "Simulation results:" with nothing under it. To see them, run the same analysis in ngspice. Export the netlist and open it:
+
+```sh
+kicad-cli sch export netlist --format spice -o pole-zero.cir Simulation-Pole-Zero.kicad_sch
+ngspice pole-zero.cir
+```
+
+Then, at the ngspice prompt:
+
+```text
+pz In GND Out GND vol pol
+print all
+```
+
+ngspice lists pole(1) to pole(3). It also warns "Pole-zero iteration limit reached"; the poles it lists still agree, to the six digits printed, with a hand solution of this circuit, op-amp model included.
 
 ## Try This
 

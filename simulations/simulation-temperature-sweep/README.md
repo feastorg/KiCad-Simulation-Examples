@@ -17,7 +17,7 @@ The simulation gives Vf = 0.6587 V at 25 °C and 0.5509 V at 85 °C.
 
 ## How To Run
 
-Open `Simulation-Temperature-sweep.kicad_sch` in KiCad, click **Simulate**, and run the DC tab. It plots V(/a) against temperature. In the tab's simulation command, the DC sweep's source type is TEMP.
+Open `Simulation-Temperature-sweep.kicad_sch` in KiCad, click **Simulate**, and run the DC tab. It plots V(/a) against temperature. In the tab's settings, Sweep type is TEMP.
 
 ## Try This
 
