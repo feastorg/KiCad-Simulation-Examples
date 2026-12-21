@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import json
+import re
 import subprocess
 import sys
 import tomllib
@@ -11,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # User-local KiCad state, or files no simulation uses.
 UNTRACKED_SUFFIXES = (".kicad_prl", ".kicad_pcb")
+# The tab setting that makes KiCad list each kind of signal.
+SIGNAL_SETTINGS = {"V(": ".save all", "I(": ".probe alli", "P(": ".probe allp"}
 
 
 def check_folder(sim_dir: Path) -> list[str]:
@@ -24,6 +28,36 @@ def check_folder(sim_dir: Path) -> list[str]:
         errors.append(f"{sim_dir.name}: missing README.md")
     elif not readme.read_text(encoding="utf-8").startswith("# "):
         errors.append(f"{sim_dir.name}: README.md must start with a '# ' title")
+    return errors
+
+
+def check_traces(sim_dir: Path) -> list[str]:
+    """KiCad drops a workbook trace whose signal it does not list, and saving then deletes it.
+
+    It lists a signal when the tab's setting for that kind is on, or when a .save or .probe
+    directive on the sheet names it, in upper case (rebuildSignalsList,
+    simulator_frame_ui.cpp at tag 10.0.8).
+    """
+    named = set()
+    for sch in sim_dir.glob("*.kicad_sch"):
+        for text in re.findall(r'\(text "((?:[^"\\]|\\.)*)"', sch.read_text(encoding="utf-8")):
+            for line in text.split("\\n"):
+                directive, *params = line.upper().split() or [""]
+                if directive in (".SAVE", ".PROBE"):
+                    named.update(params)
+    errors = []
+    for wbk in sim_dir.glob("*.wbk"):
+        book = json.loads(wbk.read_text(encoding="utf-8"))
+        for tab in book["tabs"]:
+            for signal in [t["signal"] for t in tab.get("traces", [])]:
+                setting = SIGNAL_SETTINGS.get(signal[:2])
+                if setting is None or signal in book["user_defined_signals"]:
+                    continue
+                if setting not in tab["commands"] and signal not in named:
+                    errors.append(
+                        f"{sim_dir.name}: KiCad drops the {tab['analysis']} trace {signal}: "
+                        f"the tab has no {setting}, and no .save directive names it"
+                    )
     return errors
 
 
@@ -57,7 +91,7 @@ def main() -> int:
     if not sim_dirs:
         print("error: no simulation folders found", file=sys.stderr)
         return 1
-    errors = [e for d in sim_dirs for e in check_folder(d)]
+    errors = [e for d in sim_dirs for e in check_folder(d) + check_traces(d)]
     errors += [f"{p}: must not be tracked" for p in tracked if p.endswith(UNTRACKED_SUFFIXES)]
     errors += check_chapters({d.name for d in sim_dirs})
     for e in errors:

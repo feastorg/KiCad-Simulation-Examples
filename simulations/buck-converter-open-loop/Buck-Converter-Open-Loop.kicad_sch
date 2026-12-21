@@ -2585,7 +2585,7 @@
 		)
 		(uuid "80e2a614-42b8-40f6-995c-6fd57e8c0208")
 	)
-	(text ".options reltol=1e-4 method=gear"
+	(text ".options reltol=1e-4 method=gear\n.save I(L1)"
 		(exclude_from_sim no)
 		(at 30.48 121.92 0)
 		(effects

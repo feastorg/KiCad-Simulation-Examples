@@ -51,6 +51,11 @@ How to lay out an example and what its README needs is on the site:
   traces. This holds when only some of a tab's traces fail to translate: the published
   plot would otherwise be missing a curve the workbook shows. For a new trace form,
   teach `trace_expression` to translate it.
+- KiCad drops a workbook trace whose signal it does not list, and saving the workbook
+  then deletes it. It lists voltages, currents and powers when the tab has `.save all`,
+  `.probe alli` or `.probe allp`. When a circuit can't run with one of these, name the
+  signal in a `.save` text directive on the schematic, as
+  `simulations/buck-converter-open-loop` does for I(L1). `just check` fails otherwise.
 - SPICE models sit next to the schematic that uses them and are referenced by a path
   relative to the project.
 - `docs/index.md`, `docs/simulations/`, `docs/assets/simulations/` and
