@@ -22,7 +22,7 @@ class ColorCount(unittest.TestCase):
     def test_counts_the_plot_half_only(self):
         # The signals list on the right shows a swatch of every trace's color.
         red, right = (228, 26, 28), gui_check.WIDTH // 2
-        self.assertEqual(self.count({(0, 0): red, (right - 1, 9): red, (right, 9): red}), 2)
+        self.assertEqual(self.count({(0, 9): red, (1, 9): red, (right - 1, 9): red, (right, 9): red}), 3)
 
     def test_ignores_the_same_bytes_across_two_pixels(self):
         self.assertEqual(self.count({(4, 4): (0, 228, 26), (5, 4): (28, 0, 0)}), 0)

@@ -60,9 +60,9 @@ How to lay out an example and what its README needs is on the site:
   as `V(In1)-V(In2)`, in the workbook's `user_defined_signals`, as
   `simulations/rectifier-4d` does.
 - `just gui` opens each workbook tab in KiCad, runs it, and fails if a trace's color does
-  not appear in the plot or a trace is gone after a save. It does not read the console,
-  so it can't tell whether an `op`, `pz` or `tf` tab printed its results. Give each trace
-  in a tab its own color. If one curve exactly covers another, add the covered trace to
+  not appear in the plot or a trace is gone after a save. For a tab with no plot, such as
+  `op`, `pz` or `tf`, it checks only that KiCad opens and saves the workbook, not that the
+  run worked. Give each trace in a tab its own color, or the tab fails. If one curve exactly covers another, add the covered trace to
   `HIDDEN` in `scripts/gui_check.py`. CI runs this and uploads a screenshot of every tab.
 - SPICE models sit next to the schematic that uses them and are referenced by a path
   relative to the project.
