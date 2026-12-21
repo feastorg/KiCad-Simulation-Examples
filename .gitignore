@@ -15,3 +15,7 @@ docs/assets/simulations/
 docs/simulations/
 docs/assets/downloads/
 docs/chapters/
+docs/index.md
+docs/_sass/
+docs/_includes/
+_feast_temp/
